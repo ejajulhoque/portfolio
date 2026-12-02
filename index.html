@@ -12,12 +12,12 @@
     CSS   1 Theme tokens, 2 Base, 3 Buttons, 4 Layout, 5 Navigation,
           6 Hero + Resume button, 7 Stats, 8 Featured photos,
           9 Timeline, 10 Chips, 11 Projects, 12 Records (publications,
-          achievements), 13 Skills + Achievements, 14 Contact,
+          achievements), 13 Skills + Cross-Industry Applications + Achievements, 14 Contact,
           15 Footer, 16 Progress bar, 17 Reduced motion
-    HTML  Header > Resume button > Hero > Stats > Featured Photos >
-          About (with Skills) > Education > Experience > Research >
-          Publication and Presentation > Achievements (Awards,
-          Fellowships, Certifications) > Contact > Footer
+    HTML  Header > Resume button > Hero > Stats >
+          About > Skills > Research > Experience > Education >
+          Publications and Presentations > Achievements (Awards,
+          Fellowships, Certifications) > Featured Photos > Contact > Footer
     JS    Theme toggle, Mobile menu, Scroll progress + active link,
           Photo carousel
 
@@ -42,11 +42,13 @@
   =====================================================================
 -->
 
-<title>Ejajul Hoque | Portfolio</title>
-<meta name="description" content="Ph.D. candidate in Materials Science at the University of Cincinnati, studying polymer rheology, structure-property relationships, and processing.">
-<meta property="og:title" content="Ejajul Hoque | Portfolio">
-<meta property="og:description" content="Ph.D. candidate in Materials Science at the University of Cincinnati, studying polymer rheology, structure-property relationships, and processing.">
+<title>Ejajul Hoque | Materials Science, Rheology &amp; Process Engineering</title>
+<meta name="description" content="Materials Science Ph.D. candidate at the University of Cincinnati specializing in rheology, complex fluids, polymer formulation, materials characterization, and data-driven process optimization.">
+<meta property="og:title" content="Ejajul Hoque | Materials Science, Rheology &amp; Process Engineering">
+<meta property="og:description" content="Research in rheology, materials formulation, advanced characterization, and process development.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://ejajulhoque.github.io/portfolio/">
+<link rel="canonical" href="https://ejajulhoque.github.io/portfolio/">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -185,7 +187,7 @@ nav ul a::after{
 nav ul a.active{ color:var(--ink); }
 nav ul a.active::after{ transform:scaleX(1); }
 
-@media (max-width:760px){
+@media (max-width:900px){
   #menu{ display:inline-flex; }
   nav ul{
     display:none;
@@ -225,7 +227,10 @@ nav ul a.active::after{ transform:scaleX(1); }
 }
 .hero h1{ font-size:clamp(2.6rem, 7vw, 4.6rem); letter-spacing:-.02em; }
 .hero .role{ margin:14px 0 18px; font-size:1.2rem; font-weight:500; color:var(--accent); }
-.hero p{ max-width:56ch; margin:0 0 20px; color:var(--muted); }
+.hero p{ max-width:60ch; margin:0 0 20px; color:var(--muted); }
+.hero .focus{ color:var(--ink); font-weight:600; font-size:1.05rem; }
+.hero .availability{ margin:22px 0 5px; color:var(--accent); font-weight:600; }
+.hero .graduation{ font-size:.9rem; margin-bottom:20px; }
 
 .photo{
   width:100%; max-width:280px; aspect-ratio:1; margin:0 auto;   /* size of the circle */
@@ -429,9 +434,9 @@ nav ul a.active::after{ transform:scaleX(1); }
 .pubs .status a{ font-weight:600; }
 
 /* =====================================================================
-   13. SKILLS (inside About) AND ACHIEVEMENTS
+   13. SKILLS, CROSS-INDUSTRY APPLICATIONS AND ACHIEVEMENTS
    ===================================================================== */
-/* "Skills" sub-heading inside About */
+/* Sub-heading inside Skills */
 .subhead{
   margin:36px 0 16px; padding-top:24px;
   border-top:1px solid var(--line);
@@ -441,6 +446,13 @@ nav ul a.active::after{ transform:scaleX(1); }
 .skills h3{ margin-bottom:6px; font-size:1.05rem; }
 .skills .interests{ margin-top:0; }
 .cta{ margin-top:28px; }                           /* "See my Certifications" button row */
+.applications{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:18px; }
+.application{ background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+.application h3{ font-family:inherit; font-size:1rem; margin:0 0 5px; }
+.application p{ margin:0; color:var(--muted); font-size:.9rem; }
+.project .project-role{ font-size:.88rem; font-weight:600; color:var(--accent); }
+.project .relevance{ margin:14px 0 0; padding-top:12px; border-top:1px solid var(--line); font-size:.9rem; }
+@media(max-width:560px){ .applications{ grid-template-columns:1fr; } }
 
 /* Groups inside Publications and Achievements */
 .achv-group + .achv-group{ margin-top:40px; }
@@ -499,18 +511,18 @@ footer{
 <header>
   <div class="wrap">
     <nav aria-label="Main">
-      <a class="brand" href="#top">Personal Portfolio</a>
+      <a class="brand" href="#top">Ejajul Hoque</a>
       <ul id="links">
         <li><a href="#about">About</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Research</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
         <li><a href="#publications">Publications</a></li>
-        <li><a href="#achievements">Achievements</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <button class="icon-btn" id="theme" type="button" aria-label="Switch light or dark mode">☀</button>
-      <button class="icon-btn" id="menu" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+      <button class="icon-btn" id="menu" type="button" aria-label="Open menu" aria-controls="links" aria-expanded="false">☰</button>
     </nav>
   </div>
 </header>
@@ -542,13 +554,17 @@ footer{
     <div>
       <h1>EJAJUL HOQUE</h1>
       <div class="role">Ph.D. Candidate, Materials Science, University of Cincinnati</div>
-      <p>I study polymer structure&ndash;property relationships using rheology and X-ray scattering techniques, with a focus on optimizing polymer processing for sustainable and advanced material applications.</p>
+      <p class="focus">Rheology &middot; Formulation &middot; Materials Characterization &middot; Process Engineering</p>
+      <p>I study how material composition, microstructure, and processing conditions influence performance, combining rheology, advanced characterization, and data-driven experimental approaches to address materials and manufacturing challenges.</p>
+      <p class="availability">Seeking Summer 2027 Internship Opportunities</p>
+      <p class="graduation">Expected Ph.D. graduation: December 2027</p>
       <div class="btns">
         <a class="btn primary" href="#projects">See my projects</a>
-        <a class="btn" href="mailto:ejajulhoque@gmail.com">Email me</a>
+        <a class="btn" href="#skills">Technical skills</a>
+        <a class="btn" href="https://linkedin.com/in/ejajulhoque/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
-    <div class="photo"><img src="img/profile.jpg" alt="Portrait of Ejajul Hoque" onerror="this.remove();this.parentNode.textContent='EH'"></div>
+    <div class="photo"><img src="img/profile.jpg" alt="Portrait of Ejajul Hoque" onerror="this.parentNode.textContent='EH'"></div>
   </div>
 
   <!-- =================================================================
@@ -558,102 +574,112 @@ footer{
        ================================================================= -->
   <section aria-label="At a glance">
     <div class="stats">
-      <div class="stat"><div class="num">6</div><div class="label">Publications</div></div>
-      <div class="stat"><div class="num">4</div><div class="label">h-index</div></div>
-      <div class="stat"><div class="num">4</div><div class="label">Certifications</div></div>
       <div class="stat"><div class="num">6+</div><div class="label">Years of Research</div></div>
+      <div class="stat"><div class="num">3+</div><div class="label">Years of Industrial Experience</div></div>
+      <div class="stat"><div class="num">6</div><div class="label">Publications</div></div>
+      <div class="stat"><div class="num">5</div><div class="label">Featured Research Projects</div></div>
     </div>
   </section>
 
   <!-- =================================================================
-       FEATURED PHOTOS (carousel)
-       EDIT: to add a photo, copy one <figure class="reel-slide"> block.
-       Change the file name, alt text, and caption. The "1 / 5" counter
-       updates itself. Photo size: 1200 x 750 px (16:10), under 400 KB.
-       If a file is missing, the green-teal placeholder shows.
-       ================================================================= -->
-  <section class="featured" aria-label="Featured photos">
-    <h2 class="featured-title">Featured Photos</h2>
-
-    <div class="reel" role="region" aria-roledescription="carousel" aria-label="Featured photos" tabindex="0">
-      <div class="reel-track">
-
-        <figure class="reel-slide">
-          <img src="img/featured1.jpg" alt="Presenting research at ACS CERM, Cincinnati" decoding="async" onerror="this.remove()">
-          <span class="reel-count"></span>
-          <figcaption>Presenting research at ACS CERM, Cincinnati, OH (11/2026)</figcaption>
-        </figure>
-
-        <figure class="reel-slide">
-          <img src="img/featured2.jpg" alt="Working at Brookhaven National Laboratory, Upton, NY" decoding="async" onerror="this.remove()">
-          <span class="reel-count"></span>
-          <figcaption>Working at Brookhaven National Laboratory, Upton, NY (11/2025)</figcaption>
-        </figure>
-
-        <figure class="reel-slide">
-          <img src="img/featured3.jpg" alt="GSEoM Award, CEAS, University of Cincinnati" decoding="async" onerror="this.remove()">
-          <span class="reel-count"></span>
-          <figcaption>GSEoM Award, CEAS-University of Cincinnati (4/2027)</figcaption>
-        </figure>
-
-        <figure class="reel-slide">
-          <img src="img/featured4.jpg" alt="Biopolymer Research Group, Texas Tech University" decoding="async" onerror="this.remove()">
-          <span class="reel-count"></span>
-          <figcaption>Biopolymer Research Group, Texas Tech University (8/2022)</figcaption>
-        </figure>
-
-        <figure class="reel-slide">
-          <img src="img/featured5.jpg" alt="Presenting research at the SOR Conference, Austin" decoding="async" onerror="this.remove()">
-          <span class="reel-count"></span>
-          <figcaption>Presenting research at SOR Conference, Austin, TX (10/2024)</figcaption>
-        </figure>
-
-      </div>
-      <button class="reel-btn prev" type="button" aria-label="Previous photo">&#8249;</button>
-      <button class="reel-btn next" type="button" aria-label="Next photo">&#8250;</button>
-    </div>
-  </section>
-
-  <!-- =================================================================
-       ABOUT (includes Skills)
-       EDIT: the paragraph, the interest chips (one <li> per chip), and
-       the skill groups (one <div> per group, one <li> per skill).
-       The button at the bottom jumps to Certifications (in Achievements).
+       ABOUT
+       EDIT: biography and research interests.
        ================================================================= -->
   <section id="about" class="grid">
     <h2>About</h2>
     <div>
-      <p>I am originally from Bangladesh and moved to the United States to pursue my graduate studies. With a professional background in textile materials engineering, my passion for polymers and fibrous materials led me to the field of polymer science. Upon graduation, I aim to pursue a career in industrial polymer research and development (R&amp;D) within a corporate setting.</p>
-      <ul class="interests" aria-label="Research interests">
-        <li>Specialty Polymers</li>
-        <li>Polymer Processing</li>
-        <li>Materials Characterization</li>
-        <li>Structure&ndash;Property Relationships</li>
-        <li>Process Optimization</li>
-        <li>Design of Experiments</li>
-      </ul>
+      <p>I am originally from Bangladesh and moved to the United States to pursue my graduate studies. My professional background in textile materials engineering and interest in polymers and fibrous materials led me to the field of Materials Science.</p>
+      <p>My research focuses on rheology, materials formulation, structure&ndash;processing&ndash;property relationships, and process optimization. I combine advanced materials characterization with experimental design and data analysis to understand material behavior and address processing challenges.</p>
+      <p>With experience in academic research and industrial manufacturing, I am interested in translating fundamental materials science into practical solutions across advanced materials, energy, electronics, consumer products, and manufacturing industries.</p>
+    </div>
+  </section>
 
-      <h3 class="subhead">Skills</h3>
+  <!-- =================================================================
+       TECHNICAL SKILLS
+       EDIT: add one <li> per skill. Keep skills distinct from industry interests.
+       ================================================================= -->
+  <section id="skills" class="grid">
+    <h2>Technical Skills</h2>
+    <div>
       <div class="skills">
-
         <div>
-          <h3>Experimental Techniques</h3>
+          <h3>Rheology &amp; Complex Fluids</h3>
           <ul class="interests">
-            <li>Rheology</li>
-            <li>Thermal Analysis</li>
-            <li>Mechanical Testing</li>
-            <li>X-ray Scattering</li>
+            <li>Rheometry</li>
+            <li>Shear Rheology</li>
+            <li>Oscillatory Rheology</li>
+            <li>Melt Rheology</li>
+            <li>Suspension Rheology</li>
+            <li>Photo-rheology</li>
+            <li>Viscoelasticity</li>
+            <li>Non-Newtonian Fluids</li>
+            <li>Shear Thinning</li>
+            <li>Thixotropy</li>
+            <li>Gelation &amp; Cure Kinetics</li>
           </ul>
         </div>
 
         <div>
-          <h3>Statistical Analysis &amp; Process Optimization</h3>
+          <h3>Materials Science &amp; Formulation</h3>
+          <ul class="interests">
+            <li>Thermoplastics</li>
+            <li>Thermosets</li>
+            <li>Elastomers</li>
+            <li>Nanocomposites</li>
+            <li>Colloidal Suspensions</li>
+            <li>Particle Dispersion</li>
+            <li>Polymer &amp; Resin Formulation</li>
+            <li>Polymer Crystallization</li>
+            <li>Photopolymerization</li>
+            <li>Surface Functionalization</li>
+            <li>Structure–Property Relationships</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Materials Characterization</h3>
+          <ul class="interests">
+            <li>Differential Scanning Calorimetry (DSC)</li>
+            <li>Thermogravimetric Analysis (TGA)</li>
+            <li>Dynamic Mechanical Analysis (DMA)</li>
+            <li>Scanning Electron Microscopy (SEM)</li>
+            <li>FTIR Spectroscopy</li>
+            <li>UV-Vis Spectroscopy</li>
+            <li>X-ray Diffraction (XRD)</li>
+            <li>SAXS/WAXS</li>
+            <li>USAXS</li>
+            <li>X-ray Photon Correlation Spectroscopy (XPCS)</li>
+            <li>Polarized Light Microscopy (PLM)</li>
+            <li>Tensile Testing</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Processing &amp; Manufacturing</h3>
+          <ul class="interests">
+            <li>Polymer Compounding</li>
+            <li>Additive Manufacturing</li>
+            <li>DLP 3D Printing</li>
+            <li>Process Development</li>
+            <li>Product Development</li>
+            <li>Process Scale-Up</li>
+            <li>Process Optimization</li>
+            <li>Process Troubleshooting</li>
+            <li>Textile Wet Processing</li>
+            <li>Silicon Wafer Polishing (Basic)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Statistical Analysis &amp; Quality Engineering</h3>
           <ul class="interests">
             <li>Design of Experiments (DOE)</li>
-            <li>ANOVA</li>
-            <li>Regression</li>
-            <li>Hypothesis Testing</li>
             <li>Statistical Process Control (SPC)</li>
+            <li>ANOVA</li>
+            <li>Regression Analysis</li>
+            <li>Hypothesis Testing</li>
+            <li>Lean Six Sigma</li>
+            <li>Statistical Data Analysis</li>
           </ul>
         </div>
 
@@ -662,17 +688,187 @@ footer{
           <ul class="interests">
             <li>Python</li>
             <li>SQL</li>
+            <li>NumPy</li>
+            <li>Pandas</li>
+            <li>Matplotlib</li>
             <li>JMP</li>
             <li>Minitab</li>
             <li>OriginPro</li>
+            <li>ImageJ</li>
           </ul>
         </div>
 
       </div>
-
       <div class="btns cta">
-        <a class="btn" href="#certifications">See my Certifications</a>
+        <a class="btn" href="#certifications">See my certifications</a>
       </div>
+      <h3 class="subhead" id="applications">Cross-Industry Applications</h3>
+      <p>Areas where I am interested in applying my transferable expertise in rheology, formulation, characterization, and process engineering. These are potential applications, not claims of direct industry experience.</p>
+      <div class="applications">
+        <div class="application"><h3>Battery &amp; Energy</h3><p>Electrode slurries, particle dispersion, catalyst inks and coating processes.</p></div>
+        <div class="application"><h3>Semiconductors</h3><p>CMP slurries, photoresists and process development.</p></div>
+        <div class="application"><h3>Polymers &amp; Advanced Materials</h3><p>Polymer processing, formulation, composites and characterization.</p></div>
+        <div class="application"><h3>Coatings &amp; Adhesives</h3><p>Viscoelasticity, curing, dispersion and flow behavior.</p></div>
+        <div class="application"><h3>Consumer Products</h3><p>Complex fluids, suspension stability and formulation.</p></div>
+        <div class="application"><h3>Pharma &amp; Biomedical</h3><p>Soft materials, gels, functional coatings and suspension rheology.</p></div>
+        <div class="application"><h3>Additive Manufacturing</h3><p>Photopolymerization, functional resins and printability.</p></div>
+        <div class="application"><h3>Industrial Manufacturing</h3><p>DOE, SPC, scale-up and process optimization.</p></div>
+        <div class="application"><h3>Food &amp; Beverage</h3><p>Viscosity, texture and non-Newtonian flow.</p></div>
+        <div class="application"><h3>Scientific Instrumentation</h3><p>Rheometry, spectroscopy, thermal analysis and materials testing.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       RESEARCH PROJECTS (menu label: Research)
+       EDIT: copy one <article class="project"> block per project.
+       Line 1 under the title = your role. Tags = one <span> per tag.
+       Images: img/projectN_1.jpg (left) and img/projectN_2.jpg (right),
+       where N = the card's position (top card = 1). Size 1200 x 750 px,
+       under 400 KB. A single image stays in the left half; a missing
+       file removes its box; no files = no image strip at all.
+       Edit each alt text to describe the figure.
+       ================================================================= -->
+  <section id="projects" class="grid">
+    <h2>Research Projects</h2>
+    <div class="projects">
+
+      <article class="project">
+        <div class="body">
+          <h3>Suspension Rheology and Process Optimization of Nanocomposite Resins</h3>
+          <p class="project-role">Lead Researcher</p>
+          <p>High particle loadings in nanocomposite resins pose significant processing challenges in digital light processing (DLP) additive manufacturing. I formulated a model silica–acrylate resin suspension to investigate how particle loading, shear thinning, thixotropic recovery, and photopolymerization affect processability and printed-part properties. The study identified limitations of conventional shear rheology in predicting printability and highlighted the importance of time-dependent flow behavior.</p>
+          <div class="tags"><span>Suspension Rheology</span><span>Colloidal Suspensions</span><span>Particle Dispersion</span><span>Thixotropy</span><span>Photo-rheology</span><span>Resin Formulation</span><span>Nanocomposites</span><span>DLP 3D Printing</span></div>
+          <p class="relevance"><strong>Potential industrial applications:</strong> Battery electrode slurries, semiconductor CMP slurries, photoresists, coatings, adhesives, conductive inks, and additive manufacturing.</p>
+        </div>
+        <div class="shots">
+          <figure class="shot"><img src="img/project1_1.jpg" loading="lazy" alt="Graphical abstract: can shear rheology predict the quality of a DLP printed part?" onerror="this.parentNode.remove()"></figure>
+          <figure class="shot"><img src="img/project1_2.jpg" loading="lazy" alt="Second figure from the DLP 3D printing project" onerror="this.parentNode.remove()"></figure>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="body">
+          <h3>Process-Induced Microstructure Control of Sustainable Polymers</h3>
+          <p class="project-role">Lead Researcher</p>
+          <p>High crystallinity in polylactic acid (PLA) limits enzymatic degradation. I employed flow-induced crystallization using a shear rheometer to tailor crystalline morphology and investigate structure–processing–property relationships. Under the studied conditions, this approach enhanced enzymatic degradation by 8 percentage points.</p>
+          <div class="tags"><span>Melt Rheology</span><span>Flow-Induced Crystallization</span><span>Polymer Processing</span><span>Crystallization Kinetics</span><span>SAXS/WAXS</span><span>Microstructure</span><span>Biodegradable Polymers</span></div>
+          <p class="relevance"><strong>Potential industrial applications:</strong> Plastics processing, sustainable packaging, medical polymers, and polymer manufacturing.</p>
+        </div>
+        <div class="shots">
+          <figure class="shot"><img src="img/project2_1.jpg" loading="lazy" alt="Figure 1 from the flow-induced crystallization of PLA project" onerror="this.parentNode.remove()"></figure>
+          <figure class="shot"><img src="img/project2_2.jpg" loading="lazy" alt="Figure 2 from the flow-induced crystallization of PLA project" onerror="this.parentNode.remove()"></figure>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="body">
+          <h3>Surface Functionalization and Antimicrobial Materials Development</h3>
+          <p class="project-role">Lead Researcher</p>
+          <p>Developed antimicrobial cotton textiles using reactive organoselenium compounds while targeting compatibility with conventional textile manufacturing. The modified materials achieved an 8-log reduction in microbial populations of <em>S. aureus</em> and <em>C. albicans</em>.</p>
+          <div class="tags"><span>Surface Functionalization</span><span>Coatings</span><span>Functional Materials</span><span>Chemical Processing</span><span>Antimicrobial Testing</span><span>Product Development</span></div>
+          <p class="relevance"><strong>Potential industrial applications:</strong> Biomedical materials, healthcare products, functional coatings, consumer products, and technical textiles.</p>
+        </div>
+        <div class="shots">
+          <figure class="shot"><img src="img/project3_1.jpg" loading="lazy" alt="Figure 1 from the organoselenium antimicrobial textiles project" onerror="this.parentNode.remove()"></figure>
+          <figure class="shot"><img src="img/project3_2.jpg" loading="lazy" alt="Figure 2 from the organoselenium antimicrobial textiles project" onerror="this.parentNode.remove()"></figure>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="body">
+          <h3>Cure Kinetics, Gelation, and Network Formation in Soft Materials</h3>
+          <p class="project-role">Contributing Researcher</p>
+          <p>Investigated network formation in PDMS bottlebrush elastomers using time-resolved rheology during catalytic curing. The study revealed the influence of polymer architecture on critical gel structure and identified universal network formation behavior through time-cure superposition.</p>
+          <div class="tags"><span>Cure Kinetics</span><span>Gelation</span><span>Viscoelasticity</span><span>Oscillatory Rheology</span><span>Elastomers</span><span>Polymer Networks</span><span>Time-Cure Superposition</span></div>
+          <p class="relevance"><strong>Potential industrial applications:</strong> Adhesives, sealants, silicone materials, hydrogels, personal care products, and thermoset formulations.</p>
+        </div>
+        <div class="shots">
+          <figure class="shot"><img src="img/project4_1.jpg" loading="lazy" alt="Figure 1 from the PDMS bottlebrush elastomer project" onerror="this.parentNode.remove()"></figure>
+          <figure class="shot"><img src="img/project4_2.jpg" loading="lazy" alt="Figure 2 from the PDMS bottlebrush elastomer project" onerror="this.parentNode.remove()"></figure>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="body">
+          <h3>Particle Dynamics and Microstructural Behavior in Filled Elastomers</h3>
+          <p class="project-role">Contributing Researcher</p>
+          <p>Investigated filler particle transport within rubber matrices under simulated tire–road contact conditions using X-ray photon correlation spectroscopy (XPCS) to understand particle dynamics under mechanical loading.</p>
+          <div class="tags"><span>Particle Dynamics</span><span>Filled Elastomers</span><span>Nanocomposites</span><span>XPCS</span><span>Synchrotron Characterization</span><span>Microstructural Analysis</span></div>
+          <p class="relevance"><strong>Potential industrial applications:</strong> Tire manufacturing, rubber compounds, reinforced polymers, composites, and advanced materials characterization.</p>
+        </div>
+        <div class="shots">
+          <figure class="shot"><img src="img/project5_1.jpg" loading="lazy" alt="Figure 1 from the tire filler transport project" onerror="this.parentNode.remove()"></figure>
+          <figure class="shot"><img src="img/project5_2.jpg" loading="lazy" alt="Figure 2 from the tire filler transport project" onerror="this.parentNode.remove()"></figure>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- =================================================================
+       EXPERIENCE (newest first)
+       EDIT: copy one <div class="item"> block per role. One <li> per bullet.
+       ================================================================= -->
+  <section id="experience" class="grid">
+    <h2>Experience</h2>
+    <div class="timeline">
+
+      <div class="item">
+        <time>August 2023 &ndash; Present</time>
+        <h3>Graduate Research Assistant</h3>
+        <div class="where">Chemical and Environmental Engineering, University of Cincinnati</div>
+        <ul>
+          <li>Lead funded materials research projects involving experimental design, formulation, characterization, data analysis, and technical reporting.</li>
+          <li>Investigate rheological behavior, particle dispersion, viscoelasticity, and structure&ndash;processing&ndash;property relationships in polymeric materials and colloidal suspensions.</li>
+          <li>Evaluate the effects of composition and processing conditions on microstructure, processability, and material performance.</li>
+          <li>Characterize materials using rheometry, thermal analysis (DSC, TGA), spectroscopy (FTIR), mechanical testing, and synchrotron-based X-ray scattering (SAXS/WAXS).</li>
+          <li>Apply statistical analysis and experimental design to materials development and process optimization.</li>
+          <li>Collaborate across research groups on conceptualization, data interpretation, and publications.</li>
+          <li>Mentor undergraduate researchers and train new lab members in instrument operation and laboratory safety.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <time>August 2022 &ndash; August 2023</time>
+        <h3>Graduate Teaching Assistant</h3>
+        <div class="where">Mechanical, Materials and Industrial Engineering, University of Cincinnati</div>
+        <ul>
+          <li>Supported undergraduate lectures and laboratory courses, helping students with engineering concepts, experimental procedures, and data collection.</li>
+          <li>Held office hours and graded assignments and lab reports, giving technical feedback on analysis, documentation, and problem-solving.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <time>January 2020 &ndash; August 2022</time>
+        <h3>Graduate Research Assistant</h3>
+        <div class="where">Fiber and Biopolymer Research Institute, Texas Tech University</div>
+        <ul>
+          <li>Developed and evaluated antimicrobial functional materials using surface functionalization, pad&ndash;cure, and exhaustion processes for healthcare and wound-healing applications.</li>
+          <li>Evaluated antimicrobial material functionality in collaboration with an industrial startup and the TTU Health Sciences Center to assess commercialization potential.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <time>March 2018 &ndash; November 2019</time>
+        <h3>Executive, R&amp;D</h3>
+        <div class="where">Hameem Textiles Limited, Bangladesh</div>
+        <ul>
+          <li>Evaluated customer samples and material specifications, sourced raw materials, and supported product development from laboratory samples to pilot-scale production.</li>
+          <li>Partnered with Marketing and cross-functional teams to turn buyer requirements into product concepts and supported technical presentations at international textile fairs.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <time>February 2016 &ndash; February 2018</time>
+        <h3>Jr. Executive, Production</h3>
+        <div class="where">Denim Expert Limited, Bangladesh</div>
+        <ul>
+          <li>Managed denim washing and chemical wet-processing operations, production formulations, process parameters, chemical inventory, and manufacturing teams to meet quality and delivery targets.</li>
+          <li>Collaborated with Sample Development and Quality Control on laboratory-to-production scale-up, process troubleshooting, quality control, and defect reduction.</li>
+        </ul>
+      </div>
+
     </div>
   </section>
 
@@ -689,7 +885,7 @@ footer{
         <h3>Ph.D. in Materials Science</h3>
         <div class="where">University of Cincinnati</div>
         <p>GPA: 3.645 / 4.00</p>
-        <p>Dissertation: TBD &middot; Supervisor: Dr. Benjamin M. Yavitt</p>
+        <p>Supervisor: Dr. Benjamin M. Yavitt</p>
       </div>
 
       <div class="item">
@@ -712,152 +908,6 @@ footer{
   </section>
 
   <!-- =================================================================
-       EXPERIENCE (newest first)
-       EDIT: copy one <div class="item"> block per role. One <li> per bullet.
-       ================================================================= -->
-  <section id="experience" class="grid">
-    <h2>Experience</h2>
-    <div class="timeline">
-
-      <div class="item">
-        <time>August 2023 &ndash; Present</time>
-        <h3>Graduate Research Assistant</h3>
-        <div class="where">Chemical and Environmental Engineering, University of Cincinnati</div>
-        <ul>
-          <li>Lead internally and externally funded research projects, including experimental design, execution, data analysis, and reporting.</li>
-          <li>Investigate the rheological behavior and structure&ndash;property relationships of thermoplastics, thermosets, resins, elastomers, adhesives, coatings, and rubbers.</li>
-          <li>Characterize materials using DSC, TGA, FTIR, and rheometry, plus synchrotron-based X-ray scattering (SAXS/WAXS).</li>
-          <li>Collaborate across research groups on conceptualization, data interpretation, and publications.</li>
-          <li>Mentor undergraduate researchers and train new lab members in instrument operation and laboratory safety.</li>
-        </ul>
-      </div>
-
-      <div class="item">
-        <time>August 2022 &ndash; August 2023</time>
-        <h3>Graduate Teaching Assistant</h3>
-        <div class="where">Mechanical, Materials and Industrial Engineering, University of Cincinnati</div>
-        <ul>
-          <li>Supported undergraduate lectures and laboratory courses, helping students with engineering concepts, experimental procedures, and data collection.</li>
-          <li>Held office hours and graded assignments and lab reports, giving technical feedback on analysis, documentation, and problem-solving.</li>
-        </ul>
-      </div>
-
-      <div class="item">
-        <time>January 2020 &ndash; August 2022</time>
-        <h3>Graduate Research Assistant</h3>
-        <div class="where">Fiber and Biopolymer Research Institute, Texas Tech University</div>
-        <ul>
-          <li>Developed and evaluated biofilm-resistant textiles using pad&ndash;cure and exhaustion processes for healthcare and wound-healing applications.</li>
-          <li>Worked with a startup company and the TTU Health Sciences Center to screen novel antimicrobial products for commercialization potential.</li>
-        </ul>
-      </div>
-
-      <div class="item">
-        <time>March 2018 &ndash; November 2019</time>
-        <h3>Executive, R&amp;D</h3>
-        <div class="where">Hameem Textiles Limited, Bangladesh</div>
-        <ul>
-          <li>Analyzed buyer samples and material specifications, sourced raw materials, and supported sample-to-pilot-scale product development.</li>
-          <li>Partnered with Marketing and cross-functional teams to turn buyer requirements into product concepts and supported technical presentations at international textile fairs.</li>
-        </ul>
-      </div>
-
-      <div class="item">
-        <time>February 2016 &ndash; February 2018</time>
-        <h3>Jr. Executive, Production</h3>
-        <div class="where">Denim Expert Limited, Bangladesh</div>
-        <ul>
-          <li>Led denim washing and wet-processing operations, managing production recipes, chemical inventory, manpower, and process execution to meet quality and delivery targets.</li>
-          <li>Worked with Sample Development and Quality Control to scale lab recipes to bulk production, troubleshoot process issues, and reduce finished-product defects.</li>
-        </ul>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- =================================================================
-       RESEARCH PROJECTS (menu label: Research)
-       EDIT: copy one <article class="project"> block per project.
-       Line 1 under the title = your role. Tags = one <span> per tag.
-       Images: img/projectN_1.jpg (left) and img/projectN_2.jpg (right),
-       where N = the card's position (top card = 1). Size 1200 x 750 px,
-       under 400 KB. A single image stays in the left half; a missing
-       file removes its box; no files = no image strip at all.
-       Edit each alt text to describe the figure.
-       ================================================================= -->
-  <section id="projects" class="grid">
-    <h2>Research Projects</h2>
-    <div class="projects">
-
-      <article class="project">
-        <div class="body">
-          <h3>3D printing of photoactive acrylate (nano-composite) resins</h3>
-          <p>Lead Researcher</p>
-          <p>High filler loadings in nanocomposite resins pose significant challenges to DLP 3D printing of functional materials. I formulated a model silica&ndash;resin system to systematically investigate the relationship between resin rheology, printability, and printed-part properties. This study identified key processing challenges and revealed the limitations of shear rheology in predicting DLP printability.</p>
-          <div class="tags"><span>Photo-rheology</span><span>Structure-property Relationships</span><span>Thermoset Resins</span></div>
-        </div>
-        <div class="shots">
-          <figure class="shot"><img src="img/project1_1.jpg" alt="Graphical abstract: can shear rheology predict the quality of a DLP printed part?" onerror="this.parentNode.remove()"></figure>
-          <figure class="shot"><img src="img/project1_2.jpg" alt="Second figure from the DLP 3D printing project" onerror="this.parentNode.remove()"></figure>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="body">
-          <h3>Flow-induced crystallization of polylactic acid (PLA)</h3>
-          <p>Lead Researcher</p>
-          <p>High crystallinity in PLA limits its enzymatic degradation. I employed flow-induced crystallization (FIC) using a shear rheometer to tailor the crystalline morphology. This approach enhanced enzymatic degradation by 8 percentage points.</p>
-          <div class="tags"><span>Melt Rheology</span><span>Flow-induced Crystallization</span><span>Thermoplastics</span></div>
-        </div>
-        <div class="shots">
-          <figure class="shot"><img src="img/project2_1.jpg" alt="Figure 1 from the flow-induced crystallization of PLA project" onerror="this.parentNode.remove()"></figure>
-          <figure class="shot"><img src="img/project2_2.jpg" alt="Figure 2 from the flow-induced crystallization of PLA project" onerror="this.parentNode.remove()"></figure>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="body">
-          <h3>Development of organoselenium-based antimicrobial textiles</h3>
-          <p>Lead Researcher</p>
-          <p>Developing antimicrobial textiles without disrupting conventional textile manufacturing remains a challenge. We chemically functionalized cotton fabrics with reactive organoselenium compounds as novel antimicrobial agents. The modified fabrics achieved an 8-log reduction in microbial populations of <em>S. aureus</em> and <em>C. albicans</em>.</p>
-          <div class="tags"><span>Functionalization</span><span>Antimicrobial Assay</span><span>Collaboration</span></div>
-        </div>
-        <div class="shots">
-          <figure class="shot"><img src="img/project3_1.jpg" alt="Figure 1 from the organoselenium antimicrobial textiles project" onerror="this.parentNode.remove()"></figure>
-          <figure class="shot"><img src="img/project3_2.jpg" alt="Figure 2 from the organoselenium antimicrobial textiles project" onerror="this.parentNode.remove()"></figure>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="body">
-          <h3>Cure kinetics and network formation in PDMS bottlebrush elastomers</h3>
-          <p>Contributing Researcher</p>
-          <p>Bottlebrush elastomers have grafted side chains that suppress entanglements, so their network formation differs from linear polymers. Using time-resolved rheology during catalytic curing, we tracked the sol&ndash;gel transition and showed that side chains lower the fractal dimension of the critical gel cluster. Time-cure superposition revealed a universal network formation process.</p>
-          <div class="tags"><span>Polymer Formulation</span><span>Time-cure Superposition</span><span>Elastomers</span></div>
-        </div>
-        <div class="shots">
-          <figure class="shot"><img src="img/project4_1.jpg" alt="Figure 1 from the PDMS bottlebrush elastomer project" onerror="this.parentNode.remove()"></figure>
-          <figure class="shot"><img src="img/project4_2.jpg" alt="Figure 2 from the PDMS bottlebrush elastomer project" onerror="this.parentNode.remove()"></figure>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="body">
-          <h3>Filler particle transport within rubber matrix under tire&ndash;road contact</h3>
-          <p>Contributing Researcher</p>
-          <p>Filler particles released from tires are an environmental concern, so it is important to understand how fillers move inside the rubber under the loading a tire experiences while driving. We studied particle motion in the rubber matrix using X-ray photon correlation spectroscopy (XPCS).</p>
-          <div class="tags"><span>Tire-road Contact Simulation</span><span>Synchrotron X-ray Scattering</span><span>Rubbers</span></div>
-        </div>
-        <div class="shots">
-          <figure class="shot"><img src="img/project5_1.jpg" alt="Figure 1 from the tire filler transport project" onerror="this.parentNode.remove()"></figure>
-          <figure class="shot"><img src="img/project5_2.jpg" alt="Figure 2 from the tire filler transport project" onerror="this.parentNode.remove()"></figure>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- =================================================================
        PUBLICATION AND PRESENTATION
        Two groups: Journal Articles and Presentations. Newest first.
        EDIT: copy one <li> per entry.
@@ -868,7 +918,7 @@ footer{
        The menu link stays "Publications" (href="#publications").
        ================================================================= -->
   <section id="publications" class="grid">
-    <h2>Publication and Presentation</h2>
+    <h2>Publications &amp; Presentations</h2>
     <div>
 
       <!-- Journal Articles -->
@@ -919,7 +969,7 @@ footer{
          <strong>Title</strong>
          <div class="status">Organization &middot; Month YYYY</div>
        The Certifications group has id="certifications" (target of the
-       "See my Certifications" button in About).
+       "See my certifications" button in Skills).
        ================================================================= -->
   <section id="achievements" class="grid">
     <h2>Achievements</h2>
@@ -929,10 +979,12 @@ footer{
       <div class="achv-group">
         <h3>Awards &amp; Honors</h3>
         <ul class="pubs">
+          <!-- Restore after confirming the April 2027 award and date.
           <li>
             <strong>Graduate Student Engineer of the Month</strong>
             <div class="status">University of Cincinnati &middot; April 2027</div>
           </li>
+          -->
           <li>
             <strong>Best Poster Award (2nd Place)</strong>
             <div class="status">Ohio Polymer and Soft Matter Symposium, Cleveland, OH &middot; May 2024</div>
@@ -967,16 +1019,18 @@ footer{
       <div class="achv-group" id="certifications">
         <h3>Certifications</h3>
         <ul class="pubs">
+          <!-- Restore after completion; original listed January 2027.
           <li>
             <strong>Data Analysis with Python: From Raw Data to Insights</strong>
-            <!-- TODO: add link:  &middot; <a href="URL" target="_blank" rel="noopener">View credential</a> -->
             <div class="status">January 2027 &middot; IBM</div>
           </li>
+          -->
+          <!-- Restore once December 2026 completion is confirmed.
           <li>
             <strong>SQL: A Practical Introduction for Querying Databases</strong>
-            <!-- TODO: add link:  &middot; <a href="URL" target="_blank" rel="noopener">View credential</a> -->
             <div class="status">December 2026 &middot; IBM</div>
           </li>
+          -->
           <li>
             <strong>Design of Experiments</strong>
             <div class="status">November 2026 &middot; Arizona State University &middot; <a href="https://coursera.org/share/a89f328dbc00f9e47bbc64ff678577a5" target="_blank" rel="noopener">View credential</a></div>
@@ -992,6 +1046,57 @@ footer{
   </section>
 
   <!-- =================================================================
+       FEATURED PHOTOS (carousel)
+       EDIT: to add a photo, copy one <figure class="reel-slide"> block.
+       Change the file name, alt text, and caption. The "1 / 5" counter
+       updates itself. Photo size: 1200 x 750 px (16:10), under 400 KB.
+       If a file is missing, the green-teal placeholder shows.
+       ================================================================= -->
+  <section id="featured" class="featured" aria-label="Featured photos">
+    <h2 class="featured-title">Featured Photos</h2>
+
+    <div class="reel" role="region" aria-roledescription="carousel" aria-label="Featured photos" tabindex="0">
+      <div class="reel-track">
+
+        <figure class="reel-slide">
+          <img src="img/featured1.jpg" loading="lazy" alt="Presenting research at ACS CERM, Cincinnati" decoding="async" onerror="this.remove()">
+          <span class="reel-count"></span>
+          <figcaption>Presenting research at ACS CERM, Cincinnati, OH (11/2026)</figcaption>
+        </figure>
+
+        <figure class="reel-slide">
+          <img src="img/featured2.jpg" loading="lazy" alt="Working at Brookhaven National Laboratory, Upton, NY" decoding="async" onerror="this.remove()">
+          <span class="reel-count"></span>
+          <figcaption>Working at Brookhaven National Laboratory, Upton, NY (11/2025)</figcaption>
+        </figure>
+
+        <!-- Future-dated photo: restore after confirming April 2027 award.
+        <figure class="reel-slide">
+          <img src="img/featured3.jpg" loading="lazy" alt="GSEoM Award, CEAS, University of Cincinnati" decoding="async" onerror="this.remove()">
+          <span class="reel-count"></span>
+          <figcaption>GSEoM Award, CEAS-University of Cincinnati (4/2027)</figcaption>
+        </figure>
+        -->
+
+        <figure class="reel-slide">
+          <img src="img/featured4.jpg" loading="lazy" alt="Biopolymer Research Group, Texas Tech University" decoding="async" onerror="this.remove()">
+          <span class="reel-count"></span>
+          <figcaption>Biopolymer Research Group, Texas Tech University (8/2022)</figcaption>
+        </figure>
+
+        <figure class="reel-slide">
+          <img src="img/featured5.jpg" loading="lazy" alt="Presenting research at the SOR Conference, Austin" decoding="async" onerror="this.remove()">
+          <span class="reel-count"></span>
+          <figcaption>Presenting research at SOR Conference, Austin, TX (10/2024)</figcaption>
+        </figure>
+
+      </div>
+      <button class="reel-btn prev" type="button" aria-label="Previous photo">&#8249;</button>
+      <button class="reel-btn next" type="button" aria-label="Next photo">&#8250;</button>
+    </div>
+  </section>
+
+  <!-- =================================================================
        CONTACT
        EDIT: email in the mailto link and title, LinkedIn URL, location.
        To add another icon button, copy one <a class="icon-btn"> block.
@@ -999,7 +1104,7 @@ footer{
   <section id="contact" class="grid">
     <h2>Contact</h2>
     <div class="contact-body">
-      <p>Open to collaborations, full-time jobs, internships, and research positions.</p>
+      <p>Open to Summer 2027 internships, industry collaborations, and full-time materials R&amp;D or process engineering opportunities following my expected graduation in December 2027.</p>
 
       <div class="contact-icons">
         <a class="icon-btn" href="mailto:ejajulhoque@gmail.com" aria-label="Email" title="ejajulhoque@gmail.com">
@@ -1038,7 +1143,7 @@ footer{
     <p class="footer-text">
       &copy; 2026 Ejajul Hoque. All rights reserved.
       <span class="footer-sep" aria-hidden="true">|</span>
-      Last updated: <time datetime="2026-11-26">11/26/2026</time>
+      Last updated: <time datetime="2026-12-01">12/01/2026</time>
     </p>
   </div>
 </footer>
@@ -1060,10 +1165,18 @@ footer{
     var t = root.getAttribute('data-theme');
     return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   }
-  function paint(){ btn.textContent = isDark() ? '☾' : '☀'; }
+  function paint(){
+    btn.textContent = isDark() ? '☾' : '☀';
+    btn.setAttribute('aria-pressed', String(isDark()));
+  }
+  try {
+    var savedTheme = localStorage.getItem('portfolio-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') root.setAttribute('data-theme', savedTheme);
+  } catch(e) { /* storage may be unavailable */ }
 
   btn.addEventListener('click', function(){
     root.setAttribute('data-theme', isDark() ? 'light' : 'dark');
+    try { localStorage.setItem('portfolio-theme', root.getAttribute('data-theme')); } catch(e) {}
     paint();
   });
   paint();
@@ -1081,10 +1194,12 @@ footer{
   menu.addEventListener('click', function(){
     var open = links.classList.toggle('open');
     menu.setAttribute('aria-expanded', open);
+    menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   });
   links.addEventListener('click', function(){
     links.classList.remove('open');
     menu.setAttribute('aria-expanded', false);
+    menu.setAttribute('aria-label', 'Open menu');
   });
 })();
 
@@ -1093,12 +1208,12 @@ footer{
    EDIT:
      SECTION_ALIAS  a section without its own menu link borrows another
                     link's highlight. Format: { 'section-id': 'menu-id' }
-                    (currently empty: every section has its own link).
+                    (Achievements and Featured Photos highlight Publications).
      SWITCH_OFFSET  pixels from the top where the next section "takes
                     over" the highlight. Larger = switches sooner.
    ===================================================================== */
 (function(){
-  var SECTION_ALIAS = {};
+  var SECTION_ALIAS = { 'achievements': 'publications', 'featured': 'publications' };
   var SWITCH_OFFSET = 100;
 
   var bar = document.getElementById('progress');
