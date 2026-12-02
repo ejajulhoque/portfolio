@@ -12,17 +12,19 @@
     CSS   1 Theme tokens, 2 Base, 3 Buttons, 4 Layout, 5 Navigation,
           6 Hero + Resume button, 7 Stats, 8 Featured photos,
           9 Timeline, 10 Chips, 11 Projects, 12 Records (publications,
-          achievements), 13 Skills + Cross-Industry Applications + Achievements, 14 Contact,
-          15 Footer, 16 Progress bar, 17 Reduced motion
-    HTML  Header > Resume button > Hero > Stats >
-          About > Skills > Research > Experience > Education >
-          Publications and Presentations > Achievements (Awards,
-          Fellowships, Certifications) > Featured Photos > Contact > Footer
+          achievements), 13 Skills + Cross-Industry Applications +
+          Achievements, 14 Contact, 15 Footer, 16 Progress bar,
+          17 Reduced motion
+    HTML  Header > Resume button > Hero > Stats > About > Skills >
+          Research > Experience > Education > Publications and
+          Presentations > Achievements (Awards, Fellowships,
+          Certifications) > Featured Photos > Contact > Footer
     JS    Theme toggle, Mobile menu, Scroll progress + active link,
           Photo carousel
 
   FOLDERS (all lowercase, no spaces)
     img/profile.jpg                       hero portrait (square works best)
+    img/og-image.jpg                      link-preview image (1200 x 630 px)
     img/featured1.jpg ... featured5.jpg   carousel photos (1200 x 750 px)
     img/project1_1.jpg, project1_2.jpg    project card images: number =
     img/project2_1.jpg, project2_2.jpg    card order (top = 1), then _1 for
@@ -30,11 +32,18 @@
                                           (1200 x 750 px, under 400 KB)
     resume/Ejajul_Hoque_Resume.pdf        file behind "Download Resume"
 
+  BREAKPOINTS (screen widths where the layout changes)
+    900px  menu collapses into the hamburger button
+    760px  two-column sections, hero, projects, and stats stack
+    560px  application cards go to one column
+
   CONVENTIONS
     Dates: "Month YYYY &ndash; Month YYYY" (use &ndash;, not a typed dash)
     Order: newest first in Education, Experience, Publications, Achievements
     Ampersand: always write &amp; in text (never a bare &)
     External links: always target="_blank" rel="noopener"
+    Content: no future-dated items until confirmed; list only skills you
+             can discuss in an interview and that match your resume
 
   PUBLISH (run inside the portfolio folder)
     git pull
@@ -48,11 +57,21 @@
 <meta property="og:description" content="Research in rheology, materials formulation, advanced characterization, and process development.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ejajulhoque.github.io/portfolio/">
+<meta property="og:image" content="https://ejajulhoque.github.io/portfolio/img/og-image.jpg">
 <link rel="canonical" href="https://ejajulhoque.github.io/portfolio/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c6b87'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='Georgia,serif' font-weight='600'%3EEH%3C/text%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+
+<!-- Applies a saved light/dark choice before the page paints (prevents a flash) -->
+<script>
+try {
+  var savedTheme = localStorage.getItem('portfolio-theme');
+  if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.setAttribute('data-theme', savedTheme);
+} catch (e) { /* storage may be unavailable */ }
+</script>
 
 <style>
 /* =====================================================================
@@ -130,7 +149,7 @@ h1, h2, h3{
 }
 a.icon-btn:hover{ background:var(--accent); color:var(--accent-ink); }
 
-/* Text buttons (hero, About) */
+/* Text buttons (hero, Skills) */
 .btns{ display:flex; flex-wrap:wrap; gap:12px; }
 .btn{
   display:inline-block;
@@ -173,7 +192,7 @@ nav ul a{
 }
 nav ul a:hover{ color:var(--ink); }
 nav .icon-btn{ width:38px; height:38px; border-radius:8px; background:none; color:var(--ink); }
-#menu{ display:none; }   /* hamburger button: phones only */
+#menu{ display:none; }   /* hamburger button: shown only when the menu collapses */
 
 /* Active-link underline (set by the scroll script) */
 nav ul a::after{
@@ -228,9 +247,18 @@ nav ul a.active::after{ transform:scaleX(1); }
 .hero h1{ font-size:clamp(2.6rem, 7vw, 4.6rem); letter-spacing:-.02em; }
 .hero .role{ margin:14px 0 18px; font-size:1.2rem; font-weight:500; color:var(--accent); }
 .hero p{ max-width:60ch; margin:0 0 20px; color:var(--muted); }
-.hero .focus{ color:var(--ink); font-weight:600; font-size:1.05rem; }
-.hero .availability{ margin:22px 0 5px; color:var(--accent); font-weight:600; }
-.hero .graduation{ font-size:.9rem; margin-bottom:20px; }
+.hero .focus{                                   /* keyword line under the role */
+  color:var(--ink);
+  font-size:1.05rem; font-weight:600;
+}
+.hero .availability{                            /* internship / job availability */
+  margin:22px 0 5px;
+  color:var(--accent); font-weight:600;
+}
+.hero .graduation{                              /* expected graduation line */
+  margin-bottom:20px;
+  font-size:.9rem;
+}
 
 .photo{
   width:100%; max-width:280px; aspect-ratio:1; margin:0 auto;   /* size of the circle */
@@ -267,7 +295,7 @@ nav ul a.active::after{ transform:scaleX(1); }
   color:var(--accent);
 }
 .stat .label{ margin-top:6px; font-size:.95rem; color:var(--muted); }
-@media (max-width:700px){
+@media (max-width:760px){
   .stats{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
 }
 
@@ -364,7 +392,7 @@ nav ul a.active::after{ transform:scaleX(1); }
 .item ul{ padding-left:18px; }
 
 /* =====================================================================
-   10. CHIPS (About interests, Skills)  [class name: .interests]
+   10. CHIPS (Skills lists)  [class name: .interests]
    ===================================================================== */
 .interests{
   display:flex; flex-wrap:wrap; gap:10px;
@@ -391,6 +419,15 @@ nav ul a.active::after{ transform:scaleX(1); }
 .project .body{ padding:22px; }
 .project h3{ margin-bottom:6px; font-size:1.3rem; }
 .project p{ margin:0 0 10px; color:var(--muted); }
+.project .project-role{                               /* "Lead Researcher" line */
+  color:var(--accent);
+  font-size:.88rem; font-weight:600;
+}
+.project .relevance{                                  /* "Potential industrial applications" line */
+  margin:14px 0 0; padding-top:12px;
+  border-top:1px solid var(--line);
+  font-size:.9rem;
+}
 .tags{ display:flex; flex-wrap:wrap; gap:6px; font-size:.82rem; }
 .tags span{ padding:2px 10px; border-radius:99px; background:var(--tag); }
 
@@ -436,23 +473,34 @@ nav ul a.active::after{ transform:scaleX(1); }
 /* =====================================================================
    13. SKILLS, CROSS-INDUSTRY APPLICATIONS AND ACHIEVEMENTS
    ===================================================================== */
-/* Sub-heading inside Skills */
+/* Skill groups */
+.skills{ display:grid; gap:28px; }
+.skills h3{ margin-bottom:6px; font-size:1.05rem; }
+.skills .interests{ margin-top:0; }
+.cta{ margin-top:28px; }                           /* "See my certifications" button row */
+
+/* Sub-heading inside Skills ("Cross-Industry Applications") */
 .subhead{
   margin:36px 0 16px; padding-top:24px;
   border-top:1px solid var(--line);
   font-size:1.25rem;
 }
-.skills{ display:grid; gap:28px; }
-.skills h3{ margin-bottom:6px; font-size:1.05rem; }
-.skills .interests{ margin-top:0; }
-.cta{ margin-top:28px; }                           /* "See my Certifications" button row */
-.applications{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:18px; }
-.application{ background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
-.application h3{ font-family:inherit; font-size:1rem; margin:0 0 5px; }
+
+/* Cross-industry application cards */
+.applications{
+  display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px;
+  margin-top:18px;
+}
+.application{
+  padding:14px 16px;
+  background:var(--surface);
+  border:1px solid var(--line); border-radius:10px;
+}
+.application h4{ margin:0 0 5px; font-size:1rem; font-weight:600; }
 .application p{ margin:0; color:var(--muted); font-size:.9rem; }
-.project .project-role{ font-size:.88rem; font-weight:600; color:var(--accent); }
-.project .relevance{ margin:14px 0 0; padding-top:12px; border-top:1px solid var(--line); font-size:.9rem; }
-@media(max-width:560px){ .applications{ grid-template-columns:1fr; } }
+@media (max-width:560px){
+  .applications{ grid-template-columns:1fr; }
+}
 
 /* Groups inside Publications and Achievements */
 .achv-group + .achv-group{ margin-top:40px; }
@@ -547,7 +595,8 @@ footer{
 
   <!-- =================================================================
        HERO
-       EDIT: name, role, intro. Portrait file: img/profile.jpg
+       EDIT: name, role, keyword line, intro, availability, graduation.
+       Portrait file: img/profile.jpg
        (if the file is missing, the initials "EH" show instead)
        ================================================================= -->
   <div class="hero">
@@ -571,6 +620,10 @@ footer{
        STATS
        EDIT: the number in .num and the text in .label.
        Keep exactly four cards (the layout is 4 across, 2x2 on phones).
+       CHECK: "Publications" shows 6, but the Publications section lists
+       4 journal articles + 2 presentations. Make the label and the list
+       agree (for example "4 Publications" or "6 Publications &amp;
+       Presentations").
        ================================================================= -->
   <section aria-label="At a glance">
     <div class="stats">
@@ -583,7 +636,7 @@ footer{
 
   <!-- =================================================================
        ABOUT
-       EDIT: biography and research interests.
+       EDIT: the three biography paragraphs.
        ================================================================= -->
   <section id="about" class="grid">
     <h2>About</h2>
@@ -595,13 +648,17 @@ footer{
   </section>
 
   <!-- =================================================================
-       TECHNICAL SKILLS
-       EDIT: add one <li> per skill. Keep skills distinct from industry interests.
+       SKILLS (with Cross-Industry Applications)
+       EDIT: one <div> per skill group, one <li> per skill. Keep skills
+       distinct from industry interests. Application cards are at the
+       bottom: one <div class="application"> per industry.
+       The button jumps to Certifications (inside Achievements).
        ================================================================= -->
   <section id="skills" class="grid">
     <h2>Technical Skills</h2>
     <div>
       <div class="skills">
+
         <div>
           <h3>Rheology &amp; Complex Fluids</h3>
           <ul class="interests">
@@ -632,7 +689,7 @@ footer{
             <li>Polymer Crystallization</li>
             <li>Photopolymerization</li>
             <li>Surface Functionalization</li>
-            <li>Structure–Property Relationships</li>
+            <li>Structure&ndash;Property Relationships</li>
           </ul>
         </div>
 
@@ -649,7 +706,6 @@ footer{
             <li>SAXS/WAXS</li>
             <li>USAXS</li>
             <li>X-ray Photon Correlation Spectroscopy (XPCS)</li>
-            <li>Polarized Light Microscopy (PLM)</li>
             <li>Tensile Testing</li>
           </ul>
         </div>
@@ -666,7 +722,9 @@ footer{
             <li>Process Optimization</li>
             <li>Process Troubleshooting</li>
             <li>Textile Wet Processing</li>
-            <li>Silicon Wafer Polishing (Basic)</li>
+            <li>Semiconductor Manufacturing Fundamentals</li>
+            <li>Semiconductor Device & Fabrication Fundamentals</li>
+            <li>Cleanroom Practices & Safety Standards (Foundational)</li>
           </ul>
         </div>
 
@@ -699,22 +757,24 @@ footer{
         </div>
 
       </div>
+
       <div class="btns cta">
         <a class="btn" href="#certifications">See my certifications</a>
       </div>
+
       <h3 class="subhead" id="applications">Cross-Industry Applications</h3>
-      <p>Areas where I am interested in applying my transferable expertise in rheology, formulation, characterization, and process engineering. These are potential applications, not claims of direct industry experience.</p>
+      <p>.Industries where my background in rheology, formulation, and process engineering transfers well</p>
       <div class="applications">
-        <div class="application"><h3>Battery &amp; Energy</h3><p>Electrode slurries, particle dispersion, catalyst inks and coating processes.</p></div>
-        <div class="application"><h3>Semiconductors</h3><p>CMP slurries, photoresists and process development.</p></div>
-        <div class="application"><h3>Polymers &amp; Advanced Materials</h3><p>Polymer processing, formulation, composites and characterization.</p></div>
-        <div class="application"><h3>Coatings &amp; Adhesives</h3><p>Viscoelasticity, curing, dispersion and flow behavior.</p></div>
-        <div class="application"><h3>Consumer Products</h3><p>Complex fluids, suspension stability and formulation.</p></div>
-        <div class="application"><h3>Pharma &amp; Biomedical</h3><p>Soft materials, gels, functional coatings and suspension rheology.</p></div>
-        <div class="application"><h3>Additive Manufacturing</h3><p>Photopolymerization, functional resins and printability.</p></div>
-        <div class="application"><h3>Industrial Manufacturing</h3><p>DOE, SPC, scale-up and process optimization.</p></div>
-        <div class="application"><h3>Food &amp; Beverage</h3><p>Viscosity, texture and non-Newtonian flow.</p></div>
-        <div class="application"><h3>Scientific Instrumentation</h3><p>Rheometry, spectroscopy, thermal analysis and materials testing.</p></div>
+        <div class="application"><h4>Battery &amp; Energy</h4><p>Electrode slurries, particle dispersion, catalyst inks and coating processes.</p></div>
+        <div class="application"><h4>Semiconductors</h4><p>CMP slurries, photoresists and process development.</p></div>
+        <div class="application"><h4>Polymers &amp; Advanced Materials</h4><p>Polymer processing, formulation, composites and characterization.</p></div>
+        <div class="application"><h4>Coatings &amp; Adhesives</h4><p>Viscoelasticity, curing, dispersion and flow behavior.</p></div>
+        <div class="application"><h4>Consumer Products</h4><p>Complex fluids, suspension stability and formulation.</p></div>
+        <div class="application"><h4>Pharma &amp; Biomedical</h4><p>Soft materials, gels, functional coatings and suspension rheology.</p></div>
+        <div class="application"><h4>Additive Manufacturing</h4><p>Photopolymerization, functional resins and printability.</p></div>
+        <div class="application"><h4>Industrial Manufacturing</h4><p>DOE, SPC, scale-up and process optimization.</p></div>
+        <div class="application"><h4>Food &amp; Beverage</h4><p>Viscosity, texture and non-Newtonian flow.</p></div>
+        <div class="application"><h4>Scientific Instrumentation</h4><p>Rheometry, spectroscopy, thermal analysis and materials testing.</p></div>
       </div>
     </div>
   </section>
@@ -722,7 +782,8 @@ footer{
   <!-- =================================================================
        RESEARCH PROJECTS (menu label: Research)
        EDIT: copy one <article class="project"> block per project.
-       Line 1 under the title = your role. Tags = one <span> per tag.
+       Line 1 under the title = your role. Tags = one <span> per tag
+       (5 to 7 reads best). Last line = potential industrial applications.
        Images: img/projectN_1.jpg (left) and img/projectN_2.jpg (right),
        where N = the card's position (top card = 1). Size 1200 x 750 px,
        under 400 KB. A single image stays in the left half; a missing
@@ -737,7 +798,7 @@ footer{
         <div class="body">
           <h3>Suspension Rheology and Process Optimization of Nanocomposite Resins</h3>
           <p class="project-role">Lead Researcher</p>
-          <p>High particle loadings in nanocomposite resins pose significant processing challenges in digital light processing (DLP) additive manufacturing. I formulated a model silica–acrylate resin suspension to investigate how particle loading, shear thinning, thixotropic recovery, and photopolymerization affect processability and printed-part properties. The study identified limitations of conventional shear rheology in predicting printability and highlighted the importance of time-dependent flow behavior.</p>
+          <p>High particle loadings in nanocomposite resins pose significant processing challenges in digital light processing (DLP) additive manufacturing. I formulated a model silica&ndash;acrylate resin suspension to investigate how particle loading, shear thinning, thixotropic recovery, and photopolymerization affect processability and printed-part properties. The study identified limitations of conventional shear rheology in predicting printability and highlighted the importance of time-dependent flow behavior.</p>
           <div class="tags"><span>Suspension Rheology</span><span>Colloidal Suspensions</span><span>Particle Dispersion</span><span>Thixotropy</span><span>Photo-rheology</span><span>Resin Formulation</span><span>Nanocomposites</span><span>DLP 3D Printing</span></div>
           <p class="relevance"><strong>Potential industrial applications:</strong> Battery electrode slurries, semiconductor CMP slurries, photoresists, coatings, adhesives, conductive inks, and additive manufacturing.</p>
         </div>
@@ -751,7 +812,7 @@ footer{
         <div class="body">
           <h3>Process-Induced Microstructure Control of Sustainable Polymers</h3>
           <p class="project-role">Lead Researcher</p>
-          <p>High crystallinity in polylactic acid (PLA) limits enzymatic degradation. I employed flow-induced crystallization using a shear rheometer to tailor crystalline morphology and investigate structure–processing–property relationships. Under the studied conditions, this approach enhanced enzymatic degradation by 8 percentage points.</p>
+          <p>High crystallinity in polylactic acid (PLA) limits enzymatic degradation. I employed flow-induced crystallization using a shear rheometer to tailor crystalline morphology and investigate structure&ndash;processing&ndash;property relationships. Under the studied conditions, this approach enhanced enzymatic degradation by 8 percentage points.</p>
           <div class="tags"><span>Melt Rheology</span><span>Flow-Induced Crystallization</span><span>Polymer Processing</span><span>Crystallization Kinetics</span><span>SAXS/WAXS</span><span>Microstructure</span><span>Biodegradable Polymers</span></div>
           <p class="relevance"><strong>Potential industrial applications:</strong> Plastics processing, sustainable packaging, medical polymers, and polymer manufacturing.</p>
         </div>
@@ -793,7 +854,7 @@ footer{
         <div class="body">
           <h3>Particle Dynamics and Microstructural Behavior in Filled Elastomers</h3>
           <p class="project-role">Contributing Researcher</p>
-          <p>Investigated filler particle transport within rubber matrices under simulated tire–road contact conditions using X-ray photon correlation spectroscopy (XPCS) to understand particle dynamics under mechanical loading.</p>
+          <p>Investigated filler particle transport within rubber matrices under simulated tire&ndash;road contact conditions using X-ray photon correlation spectroscopy (XPCS) to understand particle dynamics under mechanical loading.</p>
           <div class="tags"><span>Particle Dynamics</span><span>Filled Elastomers</span><span>Nanocomposites</span><span>XPCS</span><span>Synchrotron Characterization</span><span>Microstructural Analysis</span></div>
           <p class="relevance"><strong>Potential industrial applications:</strong> Tire manufacturing, rubber compounds, reinforced polymers, composites, and advanced materials characterization.</p>
         </div>
@@ -908,7 +969,7 @@ footer{
   </section>
 
   <!-- =================================================================
-       PUBLICATION AND PRESENTATION
+       PUBLICATIONS AND PRESENTATIONS
        Two groups: Journal Articles and Presentations. Newest first.
        EDIT: copy one <li> per entry.
        Article pattern:
@@ -970,6 +1031,8 @@ footer{
          <div class="status">Organization &middot; Month YYYY</div>
        The Certifications group has id="certifications" (target of the
        "See my certifications" button in Skills).
+       Not in the top menu on purpose: the script highlights
+       "Publications" while you are here (see SECTION_ALIAS).
        ================================================================= -->
   <section id="achievements" class="grid">
     <h2>Achievements</h2>
@@ -1102,8 +1165,8 @@ footer{
 
   <!-- =================================================================
        CONTACT
-       EDIT: email in the mailto link and title, LinkedIn URL, location.
-       To add another icon button, copy one <a class="icon-btn"> block.
+       EDIT: intro line, email in the mailto link and title, LinkedIn URL,
+       location. To add another icon button, copy one <a class="icon-btn">.
        ================================================================= -->
   <section id="contact" class="grid">
     <h2>Contact</h2>
@@ -1157,8 +1220,8 @@ footer{
 
 /* =====================================================================
    THEME TOGGLE
-   Switches light/dark and updates the button icon. The initial theme
-   follows the visitor's system setting.
+   Switches light/dark, updates the button icon, and remembers the choice
+   (the saved choice is applied by the small script in <head>).
    ===================================================================== */
 (function(){
   var root = document.documentElement;
@@ -1173,14 +1236,10 @@ footer{
     btn.textContent = isDark() ? '☾' : '☀';
     btn.setAttribute('aria-pressed', String(isDark()));
   }
-  try {
-    var savedTheme = localStorage.getItem('portfolio-theme');
-    if (savedTheme === 'light' || savedTheme === 'dark') root.setAttribute('data-theme', savedTheme);
-  } catch(e) { /* storage may be unavailable */ }
 
   btn.addEventListener('click', function(){
     root.setAttribute('data-theme', isDark() ? 'light' : 'dark');
-    try { localStorage.setItem('portfolio-theme', root.getAttribute('data-theme')); } catch(e) {}
+    try { localStorage.setItem('portfolio-theme', root.getAttribute('data-theme')); } catch (e) {}
     paint();
   });
   paint();
@@ -1188,7 +1247,8 @@ footer{
 
 /* =====================================================================
    MOBILE MENU
-   Opens and closes the dropdown on phones; closes after a link is tapped.
+   Opens and closes the dropdown when the menu is collapsed; closes after
+   a link is tapped.
    ===================================================================== */
 (function(){
   var menu = document.getElementById('menu');
