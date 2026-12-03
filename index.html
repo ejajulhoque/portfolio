@@ -58,12 +58,19 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ejajulhoque.github.io/portfolio/">
 <meta property="og:image" content="https://ejajulhoque.github.io/portfolio/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ejajul Hoque | Materials Science, Rheology &amp; Process Engineering">
+<meta property="og:site_name" content="Ejajul Hoque">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f7f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1a20" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://ejajulhoque.github.io/portfolio/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c6b87'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='Georgia,serif' font-weight='600'%3EEH%3C/text%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;family=Work+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
 
 <!-- Applies a saved light/dark choice before the page paints (prevents a flash) -->
 <script>
@@ -191,6 +198,13 @@ nav ul a{
   color:var(--muted); font-size:.92rem; text-decoration:none;
 }
 nav ul a:hover{ color:var(--ink); }
+.skip-link{
+  position:absolute; left:12px; top:-60px; z-index:30;
+  padding:10px 16px; border-radius:8px;
+  background:var(--accent); color:var(--accent-ink);
+  font-weight:600; text-decoration:none;
+}
+.skip-link:focus{ top:12px; }
 nav .icon-btn{ width:38px; height:38px; border-radius:8px; background:none; color:var(--ink); }
 #menu{ display:none; }   /* hamburger button: shown only when the menu collapses */
 
@@ -423,7 +437,7 @@ nav ul a.active::after{ transform:scaleX(1); }
   color:var(--accent);
   font-size:.88rem; font-weight:600;
 }
-.project .relevance{                                  /* "Potential industrial applications" line */
+.project .relevance{                                  /* "Industrial relevance" line */
   margin:14px 0 0; padding-top:12px;
   border-top:1px solid var(--line);
   font-size:.9rem;
@@ -549,6 +563,8 @@ footer{
 <body>
 
 <!-- Scroll progress bar (filled by the script at the bottom) -->
+<a class="skip-link" href="#top">Skip to main content</a>
+
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <!-- =====================================================================
@@ -569,8 +585,8 @@ footer{
         <li><a href="#publications">Publications</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <button class="icon-btn" id="theme" type="button" aria-label="Switch light or dark mode">☀</button>
-      <button class="icon-btn" id="menu" type="button" aria-label="Open menu" aria-controls="links" aria-expanded="false">☰</button>
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+      <button class="icon-btn" id="menu" type="button" aria-label="Open menu" aria-controls="links" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </nav>
   </div>
 </header>
@@ -666,6 +682,7 @@ footer{
             <li>Photo-rheology</li>
             <li>Viscoelasticity</li>
             <li>Non-Newtonian Fluids</li>
+            <li>Yield Stress</li>
             <li>Shear Thinning</li>
             <li>Thixotropy</li>
             <li>Gelation &amp; Cure Kinetics</li>
@@ -718,8 +735,7 @@ footer{
             <li>Process Optimization</li>
             <li>Process Troubleshooting</li>
             <li>Textile Wet Processing</li>
-            <li>Semiconductor Manufacturing Fundamentals</li>
-            <li>Semiconductor Device &amp; Fabrication Fundamentals</li>
+            <li>Semiconductor Devices, Fabrication &amp; Manufacturing Fundamentals</li>
             <li>Cleanroom Practices &amp; Safety Standards (Foundational)</li>
           </ul>
         </div>
@@ -759,17 +775,17 @@ footer{
       </div>
 
       <h3 class="subhead" id="applications">Cross-Industry Applications</h3>
-      <p>Industries where my background in rheology, formulation, and process engineering transfers well.</p>
+      <p>My expertise in rheology, materials formulation, characterization, and process development is applicable to a wide range of industrial materials and manufacturing challenges. The following areas represent direct research experience and potential applications of my transferable technical skills.</p>
       <div class="applications">
-        <div class="application"><h4>Battery &amp; Energy</h4><p>Electrode slurries, particle dispersion, catalyst inks and coating processes.</p></div>
-        <div class="application"><h4>Semiconductors</h4><p>CMP slurries, photoresists and process development.</p></div>
-        <div class="application"><h4>Polymers &amp; Advanced Materials</h4><p>Polymer processing, formulation, composites and characterization.</p></div>
-        <div class="application"><h4>Coatings &amp; Adhesives</h4><p>Viscoelasticity, curing, dispersion and flow behavior.</p></div>
-        <div class="application"><h4>Consumer Products</h4><p>Complex fluids, suspension stability and formulation.</p></div>
-        <div class="application"><h4>Pharma &amp; Biomedical</h4><p>Soft materials, gels, functional coatings and suspension rheology.</p></div>
-        <div class="application"><h4>Additive Manufacturing</h4><p>Photopolymerization, functional resins and printability.</p></div>
-        <div class="application"><h4>Industrial Manufacturing</h4><p>DOE, SPC, scale-up and process optimization.</p></div>
-        <div class="application"><h4>Food &amp; Beverage</h4><p>Viscosity, texture and non-Newtonian flow.</p></div>
+        <div class="application"><h4>Battery &amp; Energy</h4><p>Electrode and catalyst ink rheology, particle dispersion, slurry formulation and coating behavior.</p></div>
+        <div class="application"><h4>Semiconductors</h4><p>CMP slurry characterization, photoresist rheology and materials formulation.</p></div>
+        <div class="application"><h4>Polymers &amp; Advanced Materials</h4><p>Polymer processing, formulation, crystallization and structure&ndash;property relationships.</p></div>
+        <div class="application"><h4>Coatings &amp; Adhesives</h4><p>Flow behavior, particle dispersion, viscoelasticity and cure kinetics.</p></div>
+        <div class="application"><h4>Consumer Products</h4><p>Complex fluid rheology, formulation, viscosity and structural recovery.</p></div>
+        <div class="application"><h4>Pharma &amp; Biomedical</h4><p>Soft materials, gels, functional coatings and suspension characterization.</p></div>
+        <div class="application"><h4>Additive Manufacturing</h4><p>Photopolymerization, functional resins, printability and process optimization.</p></div>
+        <div class="application"><h4>Industrial Manufacturing</h4><p>Experimental design, scale-up, SPC, process troubleshooting and optimization.</p></div>
+        <div class="application"><h4>Food &amp; Beverage</h4><p>Viscosity, viscoelasticity, texture and non-Newtonian flow.</p></div>
         <div class="application"><h4>Scientific Instrumentation</h4><p>Rheometry, spectroscopy, thermal analysis and materials testing.</p></div>
       </div>
     </div>
@@ -779,7 +795,7 @@ footer{
        RESEARCH PROJECTS (menu label: Research)
        EDIT: copy one <article class="project"> block per project.
        Line 1 under the title = your role. Tags = one <span> per tag
-       (5 to 7 reads best). Last line = potential industrial applications.
+       (5 to 7 reads best). Last line = industrial relevance.
        Images: img/projectN_1.jpg (left) and img/projectN_2.jpg (right),
        where N = the card's position (top card = 1). Size 1200 x 750 px,
        under 400 KB. A single image stays in the left half; a missing
@@ -794,9 +810,9 @@ footer{
         <div class="body">
           <h3>Suspension Rheology and Process Optimization of Nanocomposite Resins</h3>
           <p class="project-role">Lead Researcher</p>
-          <p>High particle loadings in nanocomposite resins pose significant processing challenges in digital light processing (DLP) additive manufacturing. I formulated a model silica&ndash;acrylate resin suspension to investigate how particle loading, shear thinning, thixotropic recovery, and photopolymerization affect processability and printed-part properties. The study identified limitations of conventional shear rheology in predicting printability and highlighted the importance of time-dependent flow behavior.</p>
-          <div class="tags"><span>Suspension Rheology</span><span>Colloidal Suspensions</span><span>Particle Dispersion</span><span>Thixotropy</span><span>Photo-rheology</span><span>Resin Formulation</span><span>Nanocomposites</span><span>DLP 3D Printing</span></div>
-          <p class="relevance"><strong>Potential industrial applications:</strong> Battery electrode slurries, semiconductor CMP slurries, photoresists, coatings, adhesives, conductive inks, and additive manufacturing.</p>
+          <p>High particle loadings in nanocomposite resins pose significant processing challenges in DLP additive manufacturing. I formulated a model silica&ndash;acrylate suspension to investigate how particle loading, shear thinning, thixotropic recovery, and photopolymerization affect processability and printed-part properties. The study demonstrated successful printing of 4 wt% silica-filled resin beyond conventional viscosity limits and identified the importance of time-dependent flow behavior in predicting printability.</p>
+          <div class="tags"><span>Suspension Rheology</span><span>Colloidal Suspensions</span><span>Particle Dispersion</span><span>Thixotropy</span><span>Photo-rheology</span><span>Resin Formulation</span><span>Nanocomposites</span><span>DLP 3D Printing</span><span>USAXS</span></div>
+          <p class="relevance"><strong>Industrial relevance:</strong> Battery electrode slurries, semiconductor CMP slurries, photoresists, coatings, adhesives, conductive inks, and additive manufacturing.</p>
         </div>
         <div class="shots">
           <figure class="shot"><img src="img/project1_1.jpg" loading="lazy" alt="Graphical abstract: can shear rheology predict the quality of a DLP printed part?" onerror="this.parentNode.remove()"></figure>
@@ -810,7 +826,7 @@ footer{
           <p class="project-role">Lead Researcher</p>
           <p>High crystallinity in polylactic acid (PLA) limits enzymatic degradation. I employed flow-induced crystallization using a shear rheometer to tailor crystalline morphology and investigate structure&ndash;processing&ndash;property relationships. Under the studied conditions, this approach enhanced enzymatic degradation by 8 percentage points.</p>
           <div class="tags"><span>Melt Rheology</span><span>Flow-Induced Crystallization</span><span>Polymer Processing</span><span>Crystallization Kinetics</span><span>SAXS/WAXS</span><span>Microstructure</span><span>Biodegradable Polymers</span></div>
-          <p class="relevance"><strong>Potential industrial applications:</strong> Plastics processing, sustainable packaging, medical polymers, and polymer manufacturing.</p>
+          <p class="relevance"><strong>Industrial relevance:</strong> Polymer processing, sustainable packaging, biodegradable biomedical materials, and controlled-degradation polymer products.</p>
         </div>
         <div class="shots">
           <figure class="shot"><img src="img/project2_1.jpg" loading="lazy" alt="Figure 1 from the flow-induced crystallization of PLA project" onerror="this.parentNode.remove()"></figure>
@@ -824,7 +840,7 @@ footer{
           <p class="project-role">Lead Researcher</p>
           <p>Developed antimicrobial cotton textiles using reactive organoselenium compounds while targeting compatibility with conventional textile manufacturing. The modified materials achieved an 8-log reduction in microbial populations of <em>S. aureus</em> and <em>C. albicans</em>.</p>
           <div class="tags"><span>Surface Functionalization</span><span>Coatings</span><span>Functional Materials</span><span>Chemical Processing</span><span>Antimicrobial Testing</span><span>Product Development</span></div>
-          <p class="relevance"><strong>Potential industrial applications:</strong> Biomedical materials, healthcare products, functional coatings, consumer products, and technical textiles.</p>
+          <p class="relevance"><strong>Industrial relevance:</strong> Biomedical materials, healthcare products, functional coatings, consumer products, and technical textiles.</p>
         </div>
         <div class="shots">
           <figure class="shot"><img src="img/project3_1.jpg" loading="lazy" alt="Figure 1 from the organoselenium antimicrobial textiles project" onerror="this.parentNode.remove()"></figure>
@@ -838,7 +854,7 @@ footer{
           <p class="project-role">Contributing Researcher</p>
           <p>Investigated network formation in PDMS bottlebrush elastomers using time-resolved rheology during catalytic curing. The study revealed the influence of polymer architecture on critical gel structure and identified universal network formation behavior through time-cure superposition.</p>
           <div class="tags"><span>Cure Kinetics</span><span>Gelation</span><span>Viscoelasticity</span><span>Oscillatory Rheology</span><span>Elastomers</span><span>Polymer Networks</span><span>Time-Cure Superposition</span></div>
-          <p class="relevance"><strong>Potential industrial applications:</strong> Adhesives, sealants, silicone materials, hydrogels, personal care products, and thermoset formulations.</p>
+          <p class="relevance"><strong>Industrial relevance:</strong> Adhesives, sealants, silicone materials, hydrogels, personal care products, and thermoset formulations.</p>
         </div>
         <div class="shots">
           <figure class="shot"><img src="img/project4_1.jpg" loading="lazy" alt="Figure 1 from the PDMS bottlebrush elastomer project" onerror="this.parentNode.remove()"></figure>
@@ -852,7 +868,7 @@ footer{
           <p class="project-role">Contributing Researcher</p>
           <p>Investigated filler particle transport within rubber matrices under simulated tire&ndash;road contact conditions using X-ray photon correlation spectroscopy (XPCS) to understand particle dynamics under mechanical loading.</p>
           <div class="tags"><span>Particle Dynamics</span><span>Filled Elastomers</span><span>Nanocomposites</span><span>XPCS</span><span>Synchrotron Characterization</span><span>Microstructural Analysis</span></div>
-          <p class="relevance"><strong>Potential industrial applications:</strong> Tire manufacturing, rubber compounds, reinforced polymers, composites, and advanced materials characterization.</p>
+          <p class="relevance"><strong>Industrial relevance:</strong> Tire manufacturing, rubber compounds, reinforced polymers, composites, and advanced materials characterization.</p>
         </div>
         <div class="shots">
           <figure class="shot"><img src="img/project5_1.jpg" loading="lazy" alt="Figure 1 from the tire filler transport project" onerror="this.parentNode.remove()"></figure>
@@ -941,7 +957,7 @@ footer{
         <time>August 2022 &ndash; December 2027 (Expected)</time>
         <h3>Ph.D. in Materials Science</h3>
         <div class="where">University of Cincinnati</div>
-        <p>GPA: 3.645 / 4.00</p>
+        <p>GPA: 3.65 / 4.00</p>
         <p>Supervisor: Dr. Benjamin M. Yavitt</p>
       </div>
 
@@ -965,7 +981,7 @@ footer{
   </section>
 
   <!-- =================================================================
-       PUBLICATIONS AND PRESENTATIONS
+       SELECTED PUBLICATIONS AND PRESENTATIONS
        Two groups: Journal Articles and Presentations. Newest first.
        EDIT: copy one <li> per entry.
        Article pattern:
@@ -975,7 +991,7 @@ footer{
        The menu link stays "Publications" (href="#publications").
        ================================================================= -->
   <section id="publications" class="grid">
-    <h2>Publications &amp; Presentations</h2>
+    <h2>Selected Publications &amp; Presentations</h2>
     <div>
 
       <!-- Journal Articles -->
@@ -1104,7 +1120,7 @@ footer{
   <section id="featured" class="featured" aria-label="Featured photos">
     <h2 class="featured-title">Featured Photos</h2>
 
-    <div class="reel" role="region" aria-roledescription="carousel" aria-label="Featured photos" tabindex="0">
+    <div class="reel" role="region" aria-roledescription="carousel" aria-label="Photo carousel" tabindex="0">
       <div class="reel-track">
 
         <figure class="reel-slide">
@@ -1190,7 +1206,7 @@ footer{
     <p class="footer-text">
       &copy; 2026 Ejajul Hoque. All rights reserved.
       <span class="footer-sep" aria-hidden="true">|</span>
-      Last updated: <time datetime="2026-12-01">12/01/2026</time>
+      Last updated: <time datetime="2026-12-03">12/03/2026</time>
     </p>
   </div>
 </footer>
@@ -1212,9 +1228,12 @@ footer{
     var t = root.getAttribute('data-theme');
     return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   }
+  var SUN  = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+  var MOON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
   function paint(){
-    btn.textContent = isDark() ? '☾' : '☀';
-    btn.setAttribute('aria-pressed', String(isDark()));
+    var dark = isDark();
+    btn.innerHTML = dark ? MOON : SUN;   // icon shows the current mode
+    btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
   }
 
   btn.addEventListener('click', function(){
