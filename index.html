@@ -29,7 +29,7 @@
     img/project2_1.jpg, project2_2.jpg    card order (top = 1), then _1 for
     ...                                   the left image, _2 for the right
                                           (1200 x 750 px, under 400 KB)
-    resume/Ejajul_Hoque_Resume_Public.pdf        file behind "Download Resume"
+    resume/Ejajul_Hoque_Resume.pdf        file behind "Download Resume"
 
   BREAKPOINTS (screen widths where the layout changes)
     900px  menu collapses into the hamburger button
@@ -495,17 +495,22 @@ nav ul a.active::after{ transform:scaleX(1); }
 
 /* Industry Focus (full-width section, six cards) */
 .industries h2{ margin-bottom:12px; font-size:1.7rem; }
-.industries-intro{ max-width:70ch; margin:0 0 24px; color:var(--muted); }
+.industries-intro{ margin:0 0 24px; color:var(--muted); }   /* full width, matches the cards below */
 .applications{
-  display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px;
+  display:grid; grid-template-columns:repeat(3, minmax(0, 1fr));
+  column-gap:16px; row-gap:0;                       /* row spacing comes from each card's bottom margin */
 }
 .application{
+  /* Each card spans two rows (title row + text row) that it shares with its
+     neighbors, so titles and descriptions line up even when a title wraps. */
+  display:grid; grid-template-rows:subgrid; grid-row:span 2; row-gap:0;
+  margin-bottom:16px;
   padding:18px 18px 20px;
   background:var(--surface);
   border:1px solid var(--line); border-top:4px solid var(--accent); border-radius:10px;
 }
-.application h4{ margin:0 0 8px; font-size:1.1rem; font-weight:600; }
-.application p{ margin:0; color:var(--muted); font-size:.95rem; }
+.application h4{ margin:0 0 8px; font-size:1.05rem; font-weight:600; line-height:1.3; }
+.application p{ margin:0; color:var(--muted); font-size:.95rem; line-height:1.55; }
 @media (max-width:760px){
   .applications{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
 }
@@ -592,11 +597,11 @@ footer{
 
   <!-- =================================================================
        DOWNLOAD RESUME
-       EDIT: put your PDF at resume/Ejajul_Hoque_Resume_Public.pdf. To change
+       EDIT: put your PDF at resume/Ejajul_Hoque_Resume.pdf. To change
        the name people see when it downloads, edit the download="..." value.
        ================================================================= -->
   <div class="resume-bar">
-    <a class="resume-btn" href="resume/Ejajul_Hoque_Resume_Public.pdf" download="Ejajul_Hoque_Resume_Public.pdf">
+    <a class="resume-btn" href="resume/Ejajul_Hoque_Resume.pdf" download="Ejajul_Hoque_Resume.pdf">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
         <polyline points="7 10 12 15 17 10"/>
