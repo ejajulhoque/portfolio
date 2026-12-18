@@ -43,7 +43,7 @@ Change your files in VS Code and save them.
 **With the terminal:**
 ```bash
 git add .
-git commit -m "Update resume"
+git commit -m "Update"
 git push
 ```
 
