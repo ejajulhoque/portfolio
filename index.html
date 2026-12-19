@@ -484,6 +484,26 @@ nav ul a.active::after{ transform:scaleX(1); }
 .pubs .status{ font-size:.85rem; color:var(--muted); }
 .pubs .status a{ font-weight:600; }
 
+/* Specialization dropdown (STIPS): one title, seven module badges inside */
+.pubs details summary{
+  cursor:pointer; list-style:none; display:flex; flex-wrap:wrap; align-items:center; gap:0 8px;
+}
+.pubs details summary .status{ order:3; flex-basis:100%; display:block; }
+.pubs details summary .toggle-hint{ color:var(--accent); font-weight:600; text-decoration:underline; }
+.pubs details[open] .toggle-hint{ font-size:0; }
+.pubs details[open] .toggle-hint::before{ content:"Hide modules"; font-size:.85rem; }
+.pubs details summary::-webkit-details-marker{ display:none; }
+.pubs details summary::after{
+  content:""; order:2; width:8px; height:8px; margin-left:4px; flex:none;
+  border-right:2px solid var(--accent); border-bottom:2px solid var(--accent);
+  transform:rotate(45deg); transition:transform .2s ease;
+}
+.pubs details[open] summary::after{ transform:rotate(-135deg); }
+.pubs details summary:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+.modules{ list-style:none; margin:10px 0 0; padding:0; display:grid; gap:10px; }
+.modules li{ padding:0 0 0 14px; border-left:2px solid var(--line); }
+.modules .mod-name{ display:block; font-weight:600; color:var(--ink); font-size:.95rem; }
+
 /* =====================================================================
    13. SKILLS, INDUSTRY FOCUS CARDS AND ACHIEVEMENTS
    ===================================================================== */
@@ -1113,6 +1133,52 @@ footer{
           <li>
             <strong>Data Analytics for Lean Six Sigma</strong>
             <div class="status">September 2026 &middot; University of Amsterdam (Coursera) &middot; <a href="https://coursera.org/share/378bd1408a2f04ba7488227d34dd39a6" target="_blank" rel="noopener">View credential</a></div>
+          </li>
+          <li>
+            <strong>Minitab Data Analysis Expert</strong>
+            <div class="status">August 2026 &middot; Six Sigma Academy Amsterdam &middot; <a href="https://www.virtualbadge.io/certificate-validator?credential=9f9ff117-35bf-4653-8c55-b65450b1d8d4" target="_blank" rel="noopener">View credential</a></div>
+          </li>
+          <li>
+            <details>
+              <summary>
+                <strong>Statistical Thinking for Industrial Problem Solving (STIPS)</strong>
+                <span class="status">March 2026 &ndash; July 2026 &middot; SAS (JMP Statistical Discovery) &middot; 7 course badges &middot; <span class="toggle-hint">Show modules</span></span>
+              </summary>
+              <ul class="modules">
+              <li>
+                <span class="mod-name">Statistical Thinking and Problem Solving</span>
+                <div class="status">Mar 2026 &middot; <a href="" target="_blank" rel="noopener">View credential</a></div>
+              </li>
+              <li>
+                <span class="mod-name">Exploratory Data Analysis</span>
+                <div class="status">Mar 2026 &middot; <a href="" target="_blank" rel="noopener">View credential</a></div>
+              </li>
+              <li>
+                <span class="mod-name">Quality Methods</span>
+                <div class="status">Apr 2026 &middot; <a href="" target="_blank" rel="noopener">View credential</a></div>
+              </li>
+              <li>
+                <span class="mod-name">Decision Making with Data</span>
+                <div class="status">Jun 2026 &middot; <a href="" target="_blank" rel="noopener">View credential</a></div>
+              </li>
+              <li>
+                <span class="mod-name">Correlation and Regression</span>
+                <div class="status">Jul 2026 &middot; <a href="" target="_blank" rel="noopener">View credential</a></div>
+              </li>
+              <li>
+                <span class="mod-name">Design of Experiments</span>
+                <div class="status">Jul 2026 &middot; <a href="" target="_blank" rel="noopener">View credential</a></div>
+              </li>
+              <li>
+                <span class="mod-name">Predictive Modeling and Text Mining</span>
+                <div class="status">Jul 2026 &middot; <a href="" target="_blank" rel="noopener">View credential</a></div>
+              </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <strong>JMP Training for Statistics &amp; Data Visualization</strong>
+            <div class="status">February 2026 &middot; Udemy &middot; <a href="https://ude.my/UC-7d985d35-b7a5-4c88-8631-21cb8f5f13e7" target="_blank" rel="noopener">View credential</a></div>
           </li>
         </ul>
       </div>
