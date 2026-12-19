@@ -3,1458 +3,487 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejajul Hoque | Materials Science, Rheology &amp; Process Engineering</title>
+<meta name="description" content="Materials Science Ph.D. candidate at the University of Cincinnati working on rheology, polymer and colloidal formulation, and process optimization.">
+<link rel="canonical" href="https://ejajulhoque.github.io/portfolio/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c5a73'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='Georgia,serif' font-weight='600'%3EEH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;family=Work+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
 
 <!--
   =====================================================================
-  PORTFOLIO: EDITING GUIDE
+  HOW THIS PAGE IS BUILT (read this first)
   =====================================================================
-  FILE MAP (search for the "=====" banners to jump around)
-    CSS   1 Theme tokens, 2 Base, 3 Buttons, 4 Layout, 5 Navigation,
-          6 Hero + Resume button, 7 Stats, 8 Featured photos,
-          9 Timeline, 10 Chips, 11 Projects, 12 Records (publications,
-          achievements), 13 Skills + Industry Focus cards +
-          Achievements, 14 Contact, 15 Footer, 16 Progress bar,
-          17 Reduced motion
-    HTML  Header > Resume button > Hero > Stats > About > Industry Focus > Skills >
-          Research > Experience > Education > Publications and
-          Presentations > Achievements (Awards, Fellowships,
-          Certifications) > Featured Photos > Contact > Footer
-    JS    Theme toggle, Mobile menu, Scroll progress + active link,
-          Photo carousel
+  One screen, five blocks, top to bottom:
+    1. Header      slim sticky bar with 4 links
+    2. Hero        colored band: photo, name, 2-line intro, icon links
+    3. Research    one small card per project (image + short title)
+    4. Publications  one line per paper / talk
+    5. Experience + Education   thin timeline, one line per entry
+    6. Contact footer
 
-  FOLDERS (all lowercase, no spaces)
-    img/profile.jpg                       hero portrait (square works best)
-    img/featured1.jpg ... featured5.jpg   carousel photos (1200 x 750 px)
-    img/project1_1.jpg, project1_2.jpg    project card images: number =
-    img/project2_1.jpg, project2_2.jpg    card order (top = 1), then _1 for
-    ...                                   the left image, _2 for the right
-                                          (1200 x 750 px, under 400 KB)
-    resume/Ejajul_Hoque_Resume.pdf        file behind "Download Resume"
+  TO EDIT
+    Colors       change the variables in section 1 of the CSS.
+                 --banner is the big colored band, --accent is links/dots.
+    Intro        search for  class="intro"   (keep it to 2 lines)
+    A project    copy one <article class="card"> block.
+                 Image path: img/projectN.jpg  (landscape, ~800 x 500 px)
+    Long text    each card has a "+" button that opens the full
+                 description. Short text stays on the card.
+    A timeline   copy one <li> inside .timeline
 
-  BREAKPOINTS (screen widths where the layout changes)
-    900px  menu collapses into the hamburger button
-    760px  two-column sections, hero, projects, and stats stack
-    560px  application cards go to one column
-
-  CONVENTIONS
-    Dates: "Month YYYY &ndash; Month YYYY" (use &ndash;, not a typed dash)
-    Order: newest first in Education, Experience, Publications, Achievements
-    Ampersand: always write &amp; in text (never a bare &)
-    External links: always target="_blank" rel="noopener"
-    Content: no future-dated items until confirmed; list only skills you
-             can discuss in an interview and that match your resume
-
-  PUBLISH (run inside the portfolio folder)
-    git pull
-    git add .; git commit -m "describe the change"; git push
+  FILES
+    img/profile.jpg                 landscape 4:3 photo, resize to ~1200 x 900 px
+    img/project1.jpg ... project5.jpg   one figure per project
+    resume/Ejajul_Hoque_Resume.pdf
   =====================================================================
 -->
 
-<title>Ejajul Hoque | Materials Science, Rheology &amp; Process Engineering</title>
-<meta name="description" content="Materials Science Ph.D. candidate at the University of Cincinnati specializing in rheology, complex fluids, polymer formulation, materials characterization, and data-driven process optimization for coatings, adhesives, polymers, and advanced manufacturing.">
-<meta property="og:title" content="Ejajul Hoque | Personal Portfolio">
-<meta property="og:description" content="Research in rheology, materials formulation, advanced characterization, and process development.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://ejajulhoque.github.io/portfolio/">
-<meta property="og:site_name" content="Ejajul Hoque">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Ejajul Hoque | Personal Portfolio">
-<meta name="theme-color" content="#f5f7f6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1a20" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="https://ejajulhoque.github.io/portfolio/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c6b87'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='Georgia,serif' font-weight='600'%3EEH%3C/text%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;family=Work+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
-
-<!-- Applies a saved light/dark choice before the page paints (prevents a flash) -->
-<script>
-try {
-  var savedTheme = localStorage.getItem('portfolio-theme');
-  if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.setAttribute('data-theme', savedTheme);
-} catch (e) { /* storage may be unavailable */ }
-</script>
-
 <style>
-/* =====================================================================
-   1. THEME TOKENS
-   Change colors here only. Light values are in :root. Dark values are
-   in the two dark blocks below; keep those two identical.
-   ===================================================================== */
+/* 1. TOKENS ----------------------------------------------------------- */
 :root{
-  /* Theme colors */
-  --bg:#f5f7f6;
+  --bg:#f2f3f4;
   --surface:#ffffff;
-  --ink:#14232b;
-  --muted:#53656e;
-  --line:#d3dcdf;
-  --accent:#1c6b87;
-  --accent-ink:#ffffff;
-  --tag:#e3eef2;
-
-  /* Fixed tones (same in light and dark): stats, progress bar, carousel */
-  --tone-green:#7fb5a0;
-  --tone-amber:#f2c27b;
-  --tone-red:#e0705a;
-  --tone-teal:#1c6b87;
-  --tone-night:#14232b;
-
+  --panel:#f6f7f8;          /* grey behind card images */
+  --ink:#1b252b;
+  --muted:#5d6b73;
+  --line:#dfe4e7;
+  --accent:#1c5a73;         /* links, timeline dots */
+  --banner:#1c5a73;         /* hero band */
+  --banner-ink:#ffffff;
+  --badge-bg:#f3e6c4;       /* small label, top-left of card */
+  --badge-ink:#5b4510;
+  --chip-bg:#ffffff;
+  --shadow:0 1px 2px rgba(20,35,43,.06), 0 6px 18px rgba(20,35,43,.05);
   color-scheme:light;
 }
-/* Dark mode: follows the visitor's system unless they used the toggle */
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0f1a20; --surface:#16252d; --ink:#e8eff1; --muted:#9db0b8;
-    --line:#2a3d47; --accent:#6cc0dc; --accent-ink:#0f1a20; --tag:#1e3541;
+  :root{
+    --bg:#10181c; --surface:#18242a; --panel:#1f2e35; --ink:#e7eef1; --muted:#9fb0b8;
+    --line:#2b3d46; --accent:#7cc6e0; --banner:#173c4d; --banner-ink:#ffffff;
+    --badge-bg:#4a3f1f; --badge-ink:#f3e3b0; --chip-bg:#18242a;
+    --shadow:none;
     color-scheme:dark;
   }
 }
-/* Dark mode: set by the toggle button */
-:root[data-theme="dark"]{
-  --bg:#0f1a20; --surface:#16252d; --ink:#e8eff1; --muted:#9db0b8;
-  --line:#2a3d47; --accent:#6cc0dc; --accent-ink:#0f1a20; --tag:#1e3541;
-  color-scheme:dark;
-}
 
-/* =====================================================================
-   2. BASE
-   ===================================================================== */
+/* 2. BASE ------------------------------------------------------------- */
 *{ box-sizing:border-box; }
-html{ scroll-behavior:smooth; scroll-padding-top:72px; }   /* 72px = space for the sticky header */
+html{ scroll-behavior:smooth; scroll-padding-top:64px; }
 body{
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font:16px/1.65 "Work Sans", system-ui, sans-serif;
+  margin:0; background:var(--bg); color:var(--ink);
+  font:15px/1.55 "Work Sans", system-ui, sans-serif;
 }
 a{ color:var(--accent); }
-a:focus-visible,
-button:focus-visible{ outline:3px solid var(--accent); outline-offset:3px; }
-h1, h2, h3{
-  font-family:"Newsreader", Georgia, serif;
-  font-weight:600;
-  line-height:1.15;
-  margin:0;
-}
-.wrap{ max-width:1000px; margin:0 auto; padding:0 24px; }   /* page width */
+a:focus-visible, summary:focus-visible, button:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
+h1,h2,h3{ margin:0; font-family:"Newsreader", Georgia, serif; font-weight:600; line-height:1.2; }
+.wrap{ max-width:1240px; margin:0 auto; padding:0 24px; }
+.icon{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 
-/* =====================================================================
-   3. BUTTONS
-   ===================================================================== */
-/* Square icon buttons (contact icons and header buttons) */
-.icon-btn{
-  display:inline-flex; align-items:center; justify-content:center;
-  width:44px; height:44px;
-  border:1px solid var(--line); border-radius:10px;
-  background:var(--surface); color:var(--accent);
-  font-size:1rem; text-decoration:none; cursor:pointer;
+/* 3. HEADER ----------------------------------------------------------- */
+header{ position:sticky; top:0; z-index:10; background:var(--surface); border-bottom:1px solid var(--line); }
+header nav{ display:flex; justify-content:center; gap:28px; height:52px; align-items:center; }
+header a{
+  color:var(--ink); text-decoration:none; font-weight:500; font-size:.92rem;
+  padding:15px 0 13px; border-bottom:2px solid transparent;
 }
-a.icon-btn:hover{ background:var(--accent); color:var(--accent-ink); }
+header a:hover{ border-bottom-color:var(--accent); }
 
-/* Text buttons (hero, Skills) */
-.btns{ display:flex; flex-wrap:wrap; gap:12px; }
-.btn{
-  display:inline-block;
-  padding:11px 20px;
-  border:1px solid var(--accent); border-radius:8px;
-  font-weight:600; text-decoration:none;
-}
-.btn.primary{ background:var(--accent); color:var(--accent-ink); }
-
-/* =====================================================================
-   4. LAYOUT
-   .grid = two columns (heading left, content right), one column on phones
-   ===================================================================== */
-section{ padding:56px 0; border-top:1px solid var(--line); }
-.grid{ display:grid; grid-template-columns:200px 1fr; gap:40px; }
-.grid > h2{ font-size:1.7rem; }
-.grid > div > :first-child{ margin-top:0; }   /* aligns the heading with the first line */
-@media (max-width:760px){
-  .grid{ grid-template-columns:1fr; gap:20px; }
-}
-
-/* =====================================================================
-   5. NAVIGATION (header, menu links, active underline)
-   ===================================================================== */
-header{
-  position:sticky; top:0; z-index:10;
-  background:var(--bg);
-  border-bottom:1px solid var(--line);
-}
-nav{ display:flex; align-items:center; gap:20px; height:56px; }
-nav .brand{
-  margin-right:auto;
-  font-family:"Newsreader", serif; font-weight:600; font-size:1.15rem;
-  color:var(--ink); text-decoration:none;
-}
-nav ul{ display:flex; gap:18px; margin:0; padding:0; list-style:none; }
-nav ul a{
-  position:relative;
-  color:var(--muted); font-size:.92rem; text-decoration:none;
-}
-nav ul a:hover{ color:var(--ink); }
-.skip-link{
-  position:absolute; left:12px; top:-60px; z-index:30;
-  padding:10px 16px; border-radius:8px;
-  background:var(--accent); color:var(--accent-ink);
-  font-weight:600; text-decoration:none;
-}
-.skip-link:focus{ top:12px; }
-nav .icon-btn{ width:38px; height:38px; border-radius:8px; background:none; color:var(--ink); }
-#menu{ display:none; }   /* hamburger button: shown only when the menu collapses */
-
-/* Active-link underline (set by the scroll script) */
-nav ul a::after{
-  content:"";
-  position:absolute; left:0; right:0; bottom:-6px;
-  height:2px; border-radius:2px;
-  background:linear-gradient(90deg, var(--tone-green), var(--tone-amber));
-  transform:scaleX(0); transform-origin:left;
-  transition:transform .25s ease;
-}
-nav ul a.active{ color:var(--ink); }
-nav ul a.active::after{ transform:scaleX(1); }
-
-@media (max-width:900px){
-  #menu{ display:inline-flex; }
-  nav ul{
-    display:none;
-    position:absolute; top:56px; left:0; right:0;
-    flex-direction:column; gap:0;
-    padding:8px 24px;
-    background:var(--bg);
-    border-bottom:1px solid var(--line);
-  }
-  nav ul.open{ display:flex; }
-  nav ul a{ display:block; padding:10px 0; }
-  nav ul a::after{ display:none; }                           /* no underline in the dropdown */
-  nav ul a.active{ color:var(--accent); font-weight:600; }   /* bold teal instead */
-}
-
-/* =====================================================================
-   6. HERO (name, role, intro, circular portrait) + RESUME BUTTON
-   ===================================================================== */
-/* Download Resume: right-aligned row directly under the header */
-.resume-bar{ display:flex; justify-content:flex-end; padding-top:20px; }
-.resume-btn{
-  display:inline-flex; align-items:center; gap:10px;
-  padding:12px 20px; border-radius:12px;
-  background:var(--tag);                                          /* fallback */
-  background:color-mix(in srgb, var(--ink) 7%, var(--surface));   /* soft gray, works in dark mode */
-  color:var(--ink); font-weight:600; text-decoration:none;
-}
-.resume-btn:hover{
-  background:var(--line);
-  background:color-mix(in srgb, var(--ink) 13%, var(--surface));
-}
-.resume-bar + .hero{ padding-top:32px; }   /* less space above the hero when the button is present */
-
-.hero{
-  display:grid; grid-template-columns:1fr 280px; gap:48px; align-items:center;
-  padding:72px 0 56px;
-}
-.hero h1{ font-size:clamp(2.6rem, 7vw, 4.6rem); letter-spacing:-.02em; }
-.hero .role{ margin:14px 0 18px; font-size:1.2rem; font-weight:500; color:var(--accent); }
-.hero p{ max-width:60ch; margin:0 0 20px; color:var(--muted); }
-.hero .focus{                                   /* keyword line under the role */
-  color:var(--ink);
-  font-size:1.05rem; font-weight:600;
-}
-.hero .industries-line{                         /* target industries under the keyword line */
-  font-size:.95rem;
-}
-.hero .industries-line strong{ color:var(--ink); }
-.hero .availability{                            /* internship / job availability */
-  margin:22px 0 5px;
-  color:var(--accent); font-weight:600;
-}
-.hero .graduation{                              /* expected graduation line */
-  margin-bottom:20px;
-  font-size:.9rem;
-}
-
+/* 4. HERO ------------------------------------------------------------- */
+.hero{ background:var(--banner); color:var(--banner-ink); }
+.hero .wrap{ display:flex; gap:36px; align-items:center; padding-top:36px; padding-bottom:36px; }
 .photo{
-  width:100%; max-width:280px; aspect-ratio:1; margin:0 auto;   /* size of the circle */
-  border-radius:50%; overflow:hidden;
-  display:grid; place-items:center;
-  background:var(--tag);
-  font:600 4rem "Newsreader", serif; color:var(--accent);       /* initials shown if the photo is missing */
+  flex:none; width:176px; aspect-ratio:4 / 3; border-radius:8px; overflow:hidden;   /* landscape photo */
+  background:rgba(255,255,255,.14); display:grid; place-items:center;
+  font:600 2rem "Newsreader", serif;
 }
-.photo img{
-  display:block; width:100%; height:100%;
-  object-fit:cover;
-  object-position:center top;   /* raise or lower the crop: "center 20%" */
+.photo img{ width:100%; height:100%; object-fit:cover; object-position:center; display:block; }
+.hero h1{ font-size:1.7rem; margin-bottom:6px; }
+.intro{ margin:0 0 16px; max-width:62ch; font-size:.97rem; opacity:.95; }
+.links{ display:flex; gap:8px; flex-wrap:wrap; }
+.links a{
+  display:inline-flex; align-items:center; gap:8px; height:36px; padding:0 12px;
+  color:var(--banner-ink); text-decoration:none; font-size:.85rem; font-weight:500;
+  border:1px solid rgba(255,255,255,.35); border-radius:8px;
 }
+.links a:hover{ background:rgba(255,255,255,.14); }
+
+/* 5. SECTIONS --------------------------------------------------------- */
+main section{ padding:40px 0 8px; }
+main h2{ font-size:1.35rem; margin-bottom:18px; }
+
+/* 6. PROJECT CARDS ---------------------------------------------------- */
+.cards{ display:grid; grid-template-columns:repeat(5, 1fr); gap:16px; align-items:stretch; }
+.card{
+  position:relative; background:var(--surface); border:1px solid var(--line);
+  border-radius:8px; box-shadow:var(--shadow); overflow:hidden;
+  display:flex; flex-direction:column;   /* equal-height cards */
+}
+.shot{ height:140px; background:var(--panel); display:grid; place-items:center; }
+.shot img{ width:100%; height:100%; object-fit:contain; padding:8px; display:block; }
+.badge{
+  position:absolute; top:8px; font-size:.68rem; font-weight:600; line-height:1;
+  padding:5px 8px; border-radius:6px; text-decoration:none;
+}
+.badge.role{ left:8px; background:var(--badge-bg); color:var(--badge-ink); }
+.badge.paper{ right:8px; background:var(--accent); color:var(--surface); }
+.card-body{ padding:14px 14px 12px; flex:1; display:flex; flex-direction:column; }
+.card h3{ font-size:1.02rem; margin-bottom:6px; }
+.card .line{ margin:0; font-size:.86rem; color:var(--muted); }
+
+/* the "+" button: a <summary>, so it opens/closes with no JavaScript */
+.more{ margin-top:auto; padding-top:10px; }   /* pins the + button to the card bottom */
+.more summary{
+  list-style:none; cursor:pointer; width:28px; height:28px; margin-left:auto;
+  display:grid; place-items:center; color:var(--muted);
+  border:1px solid var(--line); border-radius:50%;
+}
+.more summary::-webkit-details-marker{ display:none; }
+.more summary:hover{ color:var(--accent); border-color:var(--accent); }
+.more[open] summary{ transform:rotate(45deg); }
+.more .detail{ margin-top:10px; padding-top:10px; border-top:1px solid var(--line); font-size:.84rem; color:var(--muted); }
+.more .detail p{ margin:0 0 8px; }
+.tags{ display:flex; flex-wrap:wrap; gap:5px; }
+.tags span{ font-size:.72rem; padding:2px 8px; border:1px solid var(--line); border-radius:99px; color:var(--ink); }
+
+/* 7. SKILLS ----------------------------------------------------------- */
+.chips{ display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; }
+.chips li{ padding:5px 12px; background:var(--chip-bg); border:1px solid var(--line); border-radius:99px; font-size:.85rem; }
+
+/* 8. PUBLICATIONS ----------------------------------------------------- */
+.pubs{ list-style:none; margin:0; padding:0; background:var(--surface); border:1px solid var(--line); border-radius:8px; box-shadow:var(--shadow); }
+.pubs li{ display:grid; grid-template-columns:128px 1fr; gap:14px; padding:14px 16px; border-top:1px solid var(--line); align-items:start; }
+.pubs li:first-child{ border-top:0; }
+.pubs .where{ justify-self:start; font-size:.7rem; font-weight:600; padding:5px 8px; border-radius:6px; background:var(--badge-bg); color:var(--badge-ink); line-height:1.2; }
+.pubs .title{ font-weight:500; }
+.pubs .title a{ color:var(--ink); text-decoration:none; }
+.pubs .title a:hover{ color:var(--accent); text-decoration:underline; }
+.pubs .authors{ font-size:.84rem; color:var(--muted); margin-top:2px; }
+.pubs .authors b{ color:var(--accent); font-weight:600; }
+.sub{ font-size:.95rem; font-family:"Work Sans", sans-serif; font-weight:600; color:var(--muted); margin:22px 0 10px; }
+.more-link{ display:inline-block; margin-top:12px; font-size:.88rem; }
+
+/* 9. TIMELINE --------------------------------------------------------- */
+.timeline{ list-style:none; margin:0; padding:2px 0 2px 26px; border-left:3px solid var(--accent); }
+.timeline li{ position:relative; padding-bottom:20px; }
+.timeline li:last-child{ padding-bottom:0; }
+.timeline li::before{
+  content:""; position:absolute; left:-34px; top:5px; width:11px; height:11px;
+  border-radius:50%; background:var(--accent); border:2px solid var(--bg);
+}
+.timeline time{ display:block; font-size:.76rem; color:var(--muted); }
+.timeline strong{ display:block; font-size:.98rem; }
+.timeline em{ color:var(--muted); font-size:.88rem; }
+/* two roles at one employer, LinkedIn style */
+.timeline .roles{ list-style:none; margin:8px 0 0; padding:0 0 0 14px; border-left:2px solid var(--line); }
+.timeline .roles li{ padding-bottom:10px; }
+.timeline .roles li:last-child{ padding-bottom:0; }
+.timeline .roles li::before{ content:none; }
+.timeline .roles strong{ font-size:.92rem; }
+.two{ display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+
+/* 10. FOOTER ---------------------------------------------------------- */
+footer{ margin-top:48px; padding:28px 0 36px; border-top:1px solid var(--line); text-align:center; color:var(--muted); font-size:.85rem; }
+footer p{ margin:0 0 4px; }
+
+/* 11. RESPONSIVE ------------------------------------------------------ */
+@media (max-width:1100px){ .cards{ grid-template-columns:repeat(3, 1fr); } }
 @media (max-width:760px){
-  .hero{ grid-template-columns:1fr; padding-top:40px; }
-  .photo{ max-width:200px; margin:0; order:-1; }
+  .cards{ grid-template-columns:repeat(2, 1fr); }
+  .two{ grid-template-columns:1fr; gap:0; }
+  .hero .wrap{ flex-direction:column; align-items:flex-start; gap:20px; }
+  .pubs li{ grid-template-columns:1fr; gap:8px; }
+  header nav{ gap:18px; }
 }
-
-/* =====================================================================
-   7. STATS (four summary cards)
-   ===================================================================== */
-.stats{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
-.stat{
-  --bar:var(--tone-green);   /* color of the bottom edge */
-  padding:24px 16px;
-  background:var(--surface);
-  border:1px solid var(--line); border-bottom:4px solid var(--bar); border-radius:10px;
-  text-align:center;
-}
-.stat:nth-child(2){ --bar:var(--tone-amber); }
-.stat:nth-child(3){ --bar:var(--tone-red); }
-.stat .num{
-  font-family:"Newsreader", Georgia, serif; font-size:2.4rem; font-weight:600;
-  color:var(--accent);
-}
-.stat .label{ margin-top:6px; font-size:.95rem; color:var(--muted); }
-@media (max-width:760px){
-  .stats{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
-}
-
-/* =====================================================================
-   8. FEATURED PHOTOS (carousel)
-   --w = width of the center photo. Slide ratio = aspect-ratio below.
-   ===================================================================== */
-.featured-title{ margin-bottom:24px; font-size:1.7rem; text-align:center; }
-.reel{
-  --w:62%;
-  position:relative; overflow:hidden;
-  padding:18px 0 24px;
-  touch-action:pan-y;
-}
-.reel:focus-visible{ outline:3px solid var(--accent); outline-offset:4px; border-radius:12px; }
-.reel-track{
-  position:relative; display:flex; gap:2.5%;
-  transition:transform .55s cubic-bezier(.22,.61,.36,1);
-}
-.reel-slide{
-  position:relative; flex:0 0 var(--w); margin:0;
-  aspect-ratio:16/10;                                          /* photo shape */
-  border-radius:14px; overflow:hidden;
-  background:linear-gradient(135deg, var(--tone-green), var(--accent));   /* shows if a photo is missing */
-  transform:scale(.86); opacity:.5; cursor:pointer;
-  transition:transform .55s cubic-bezier(.22,.61,.36,1), opacity .55s, box-shadow .55s;
-}
-.reel-slide.is-active{
-  transform:scale(1); opacity:1; cursor:default;
-  box-shadow:0 14px 34px rgba(20,35,43,.28);
-}
-.reel-slide img{ display:block; width:100%; height:100%; object-fit:cover; }
-
-/* Counter badge (top-right) and caption bar (bottom) */
-.reel-count,
-.reel-slide figcaption{ opacity:0; transition:opacity .4s; }
-.reel-slide.is-active .reel-count,
-.reel-slide.is-active figcaption{ opacity:1; }
-.reel-count{
-  position:absolute; top:0; right:0;
-  padding:6px 16px; border-radius:0 0 0 12px;
-  background:var(--tone-amber); color:var(--tone-night);
-  font-size:.92rem; font-weight:600;
-}
-.reel-slide figcaption{
-  position:absolute; left:0; right:0; bottom:0;
-  padding:12px 18px;
-  background:linear-gradient(90deg, rgba(15,37,48,.9), rgba(28,107,135,.9));
-  color:#fff; font-size:.98rem; text-align:center;
-}
-
-/* Arrow buttons */
-.reel-btn{
-  position:absolute; top:50%; transform:translateY(-50%);
-  display:flex; align-items:center; justify-content:center;
-  width:44px; height:44px; padding:0 0 4px;
-  border:0; border-radius:50%;
-  background:#fff; color:var(--tone-teal);
-  box-shadow:0 4px 12px rgba(0,0,0,.25);
-  font-size:1.9rem; line-height:1; cursor:pointer;
-}
-.reel-btn:hover{ background:var(--tone-teal); color:#fff; }
-.reel-btn:focus-visible{ outline:3px solid var(--accent); outline-offset:3px; }
-.reel-btn.prev{ left:calc((100% - var(--w)) / 2 + 12px); }
-.reel-btn.next{ right:calc((100% - var(--w)) / 2 + 12px); }
-
-@media (max-width:760px){
-  .reel{ --w:80%; }
-  .reel-btn{ width:38px; height:38px; font-size:1.6rem; }
-  .reel-btn.prev{ left:calc((100% - var(--w)) / 2 + 8px); }
-  .reel-btn.next{ right:calc((100% - var(--w)) / 2 + 8px); }
-}
-
-/* =====================================================================
-   9. TIMELINE (Education, Experience)
-   ===================================================================== */
-.timeline{
-  display:grid; gap:30px;
-  padding-left:24px;
-  border-left:2px solid var(--line);
-}
-.item{ position:relative; }
-.item::before{                      /* the dot on the line */
-  content:"";
-  position:absolute; left:-31px; top:8px;
-  width:12px; height:12px; border-radius:50%;
-  background:var(--accent);
-}
-.item time{ font-size:.88rem; color:var(--muted); }
-.item h3{ margin:2px 0; font-size:1.25rem; }
-.item .where{ color:var(--accent); font-weight:500; }
-.item p,
-.item ul{ margin:8px 0 0; color:var(--muted); }
-.item ul{ padding-left:18px; }
-
-/* =====================================================================
-   10. CHIPS (Skills lists)  [class name: .interests]
-   ===================================================================== */
-.interests{
-  display:flex; flex-wrap:wrap; gap:10px;
-  margin:16px 0 0; padding:0; list-style:none;
-}
-.interests li{
-  padding:7px 14px; border-radius:99px;
-  background:var(--tag); font-size:.93rem;
-}
-
-/* =====================================================================
-   11. PROJECTS (one card: details on top, two image boxes below)
-   The image strip always has two columns, so a single image stays in
-   the left half and the right half is reserved for a second image.
-   ===================================================================== */
-.projects{ display:grid; gap:36px; }
-.project{
-  overflow:hidden;
-  background:var(--surface);
-  border:1px solid var(--line); border-radius:12px;   /* one border around everything */
-}
-
-/* Top part: details */
-.project .body{ padding:22px; }
-.project h3{ margin-bottom:6px; font-size:1.3rem; }
-.project p{ margin:0 0 10px; color:var(--muted); }
-.project .project-role{                               /* "Lead Researcher" line */
-  color:var(--accent);
-  font-size:.88rem; font-weight:600;
-}
-.project .relevance{                                  /* "Industrial relevance" line */
-  margin:14px 0 0; padding-top:12px;
-  border-top:1px solid var(--line);
-  font-size:.9rem;
-}
-.tags{ display:flex; flex-wrap:wrap; gap:6px; font-size:.82rem; }
-.tags span{ padding:2px 10px; border-radius:99px; background:var(--tag); }
-
-/* Bottom part: images, inside the same card */
-.shots{
-  display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px;
-  padding:16px 22px 22px;
-  background:var(--bg);                               /* soft tint separates images from text */
-  border-top:1px solid var(--line);
-}
-.shots:not(:has(.shot)){ display:none; }              /* no image files = no empty strip */
-.shot{
-  margin:0; padding:8px;
-  aspect-ratio:16/10;                                 /* matches 1200 x 750 px images */
-  background:#fff;                                    /* diagrams usually have white backgrounds */
-  border:1px solid var(--line); border-radius:8px;
-  overflow:hidden;
-}
-.shot img{
-  display:block; width:100%; height:100%;
-  object-fit:contain;                                 /* whole image visible. "cover" would fill but crop */
-}
-
-@media (max-width:760px){
-  .shots{ grid-template-columns:1fr; padding:14px; }  /* phones: images stack */
-  .project .body{ padding:18px; }
-}
-
-/* =====================================================================
-   12. RECORDS (Publications, Awards, Fellowships, Certifications)
-   [class name: .pubs]
-   ===================================================================== */
-.pubs{ display:grid; gap:16px; margin:0; padding:0; list-style:none; }
-.pubs li{ padding-left:16px; border-left:3px solid var(--accent); }
-.pubs a{ overflow-wrap:anywhere; }                 /* long DOIs wrap on phones */
-.pubs strong{                                      /* title of an award, fellowship, or certificate */
-  font-family:"Newsreader", Georgia, serif; font-size:1.15rem; font-weight:600;
-  color:var(--ink);
-}
-.pubs .status{ font-size:.85rem; color:var(--muted); }
-.pubs .status a{ font-weight:600; }
-
-/* Specialization dropdown (STIPS): one title, seven module badges inside */
-.pubs details summary{
-  cursor:pointer; list-style:none; display:flex; flex-wrap:wrap; align-items:center; gap:0 8px;
-}
-.pubs details summary .status{ order:3; flex-basis:100%; display:block; }
-.pubs details summary .toggle-hint{ color:var(--accent); font-weight:600; text-decoration:underline; }
-.pubs details[open] .toggle-hint{ font-size:0; }
-.pubs details[open] .toggle-hint::before{ content:"Hide modules"; font-size:.85rem; }
-.pubs details summary::-webkit-details-marker{ display:none; }
-.pubs details summary::after{
-  content:""; order:2; width:8px; height:8px; margin-left:4px; flex:none;
-  border-right:2px solid var(--accent); border-bottom:2px solid var(--accent);
-  transform:rotate(45deg); transition:transform .2s ease;
-}
-.pubs details[open] summary::after{ transform:rotate(-135deg); }
-.pubs details summary:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
-.modules{ list-style:none; margin:10px 0 0; padding:0; display:grid; gap:10px; }
-.modules li{ padding:0 0 0 14px; border-left:2px solid var(--line); }
-.modules .mod-name{ display:block; font-weight:600; color:var(--ink); font-size:.95rem; }
-
-/* =====================================================================
-   13. SKILLS, INDUSTRY FOCUS CARDS AND ACHIEVEMENTS
-   ===================================================================== */
-/* Skill groups */
-.skills{ display:grid; gap:28px; }
-.skills h3{ margin-bottom:6px; font-size:1.05rem; }
-.skills .interests{ margin-top:0; }
-.cta{ margin-top:28px; }                           /* "See my certifications" button row */
-
-/* Industry Focus (full-width section, six cards) */
-.industries h2{ margin-bottom:12px; font-size:1.7rem; }
-.industries-intro{ margin:0 0 24px; color:var(--muted); }   /* full width, matches the cards below */
-.applications{
-  display:grid; grid-template-columns:repeat(3, minmax(0, 1fr));
-  column-gap:16px; row-gap:0;                       /* row spacing comes from each card's bottom margin */
-}
-.application{
-  /* Each card spans two rows (title row + text row) that it shares with its
-     neighbors, so titles and descriptions line up even when a title wraps. */
-  display:grid; grid-template-rows:subgrid; grid-row:span 2; row-gap:0;
-  margin-bottom:16px;
-  padding:18px 18px 20px;
-  background:var(--surface);
-  border:1px solid var(--line); border-top:4px solid var(--accent); border-radius:10px;
-}
-.application h4{ margin:0 0 8px; font-size:1.05rem; font-weight:600; line-height:1.3; }
-.application p{ margin:0; color:var(--muted); font-size:.95rem; line-height:1.55; }
-@media (max-width:760px){
-  .applications{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width:560px){
-  .applications{ grid-template-columns:1fr; }
-}
-
-/* Groups inside Publications and Achievements */
-.achv-group + .achv-group{ margin-top:40px; }
-.achv-group h3{ margin-bottom:14px; font-size:1.25rem; }
-
-/* =====================================================================
-   14. CONTACT
-   ===================================================================== */
-.contact-body p{ margin:0; }
-.contact-icons{ display:flex; gap:12px; margin:16px 0; }
-.contact-loc{ display:flex; align-items:center; gap:12px; }
-
-/* =====================================================================
-   15. FOOTER
-   ===================================================================== */
-footer{
-  padding:32px 0;
-  border-top:1px solid var(--line);
-  color:var(--muted); font-size:.9rem;
-}
-.footer-text{ margin:0; }
-.footer-sep{ margin:0 .6em; color:var(--line); }
-
-/* =====================================================================
-   16. SCROLL PROGRESS BAR (width is set by the script)
-   ===================================================================== */
-.progress{
-  position:fixed; top:0; left:0; z-index:20;
-  width:0; height:3px;
-  background:linear-gradient(90deg, var(--tone-green), var(--tone-amber), var(--tone-red));
-}
-
-/* =====================================================================
-   17. REDUCED MOTION (respects the visitor's system setting)
-   ===================================================================== */
-@media (prefers-reduced-motion: reduce){
-  html{ scroll-behavior:auto; }
-  nav ul a::after,
-  .reel-track,
-  .reel-slide,
-  .reel-count,
-  .reel-slide figcaption{ transition:none; }
-}
+@media (max-width:480px){ .cards{ grid-template-columns:1fr; } }
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
 </style>
 </head>
+
 <body>
 
-<!-- Scroll progress bar (filled by the script at the bottom) -->
-<a class="skip-link" href="#top">Skip to main content</a>
+<!-- Icons used below (defined once, reused with <use>) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-scholar" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+</svg>
 
-<div class="progress" id="progress" aria-hidden="true"></div>
-
-<!-- =====================================================================
-     HEADER / NAVIGATION
-     EDIT: each link's href must match a section id below. If you add or
-     remove a link, also check SECTION_ALIAS in the script.
-     ===================================================================== -->
 <header>
   <div class="wrap">
     <nav aria-label="Main">
-      <a class="brand" href="#top">Ejajul Hoque</a>
-      <ul id="links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Research</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <button class="icon-btn" id="theme" type="button" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
-      <button class="icon-btn" id="menu" type="button" aria-label="Open menu" aria-controls="links" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap" id="top">
-
-  <!-- =================================================================
-       DOWNLOAD RESUME
-       EDIT: put your PDF at resume/Ejajul_Hoque_Resume.pdf. To change
-       the name people see when it downloads, edit the download="..." value.
-       ================================================================= -->
-  <div class="resume-bar">
-    <a class="resume-btn" href="resume/Ejajul_Hoque_Resume.pdf" download="Ejajul_Hoque_Resume.pdf">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-        <polyline points="7 10 12 15 17 10"/>
-        <line x1="12" y1="15" x2="12" y2="3"/>
-      </svg>
-      Download Resume
-    </a>
+<!-- ================= HERO =================
+     Keep the intro to two lines. -->
+<div class="hero">
+  <div class="wrap">
+    <div class="photo"><img src="img/profile.jpg" alt="Ejajul Hoque presenting his research" onerror="this.parentNode.textContent='EH'"></div>
+    <div>
+      <h1>Ejajul Hoque</h1>
+      <p class="intro">Ph.D. candidate in Materials Science at the University of Cincinnati. I study how composition and processing shape the flow and performance of polymers and colloidal suspensions. Seeking Summer 2027 internships.</p>
+      <div class="links">
+        <a href="mailto:ejajulhoque@gmail.com"><svg class="icon"><use href="#i-mail"/></svg>Email</a>
+        <a href="https://linkedin.com/in/ejajulhoque/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-linkedin"/></svg>LinkedIn</a>
+        <a href="https://scholar.google.com/citations?hl=en&amp;user=i316QE8AAAAJ" target="_blank" rel="noopener"><svg class="icon"><use href="#i-scholar"/></svg>Scholar</a>
+        <a href="resume/Ejajul_Hoque_Resume.pdf" download="Ejajul_Hoque_Resume.pdf"><svg class="icon"><use href="#i-download"/></svg>Resume</a>
+      </div>
+    </div>
   </div>
+</div>
 
-  <!-- =================================================================
-       HERO
-       EDIT: name, role, keyword line, intro, availability, graduation.
-       Portrait file: img/profile.jpg
-       (if the file is missing, the initials "EH" show instead)
-       ================================================================= -->
-  <div class="hero">
-    <div>
-      <h1>EJAJUL HOQUE</h1>
-      <div class="role">Ph.D. Candidate, Materials Science, University of Cincinnati</div>
-      <p class="focus">Rheology &middot; Formulation &middot; Materials Characterization &middot; Process Engineering</p>
-      <p class="industries-line"><strong>Industry focus:</strong> Coatings &amp; Adhesives &middot; Polymers &middot; Additive Manufacturing &middot; Consumer Products &middot; Industrial Manufacturing &middot; Battery &amp; Energy</p>
-      <p>I study how material composition, microstructure, and processing conditions influence performance, combining rheology, advanced characterization, and data-driven experimental approaches to address materials and manufacturing challenges.</p>
-      <p class="availability">Seeking Summer 2027 Internship Opportunities</p>
-      <p class="graduation">Expected Ph.D. graduation: December 2027</p>
-      <div class="btns">
-        <a class="btn primary" href="#projects">See my projects</a>
-        <a class="btn" href="#skills">Technical skills</a>
-        <a class="btn" href="https://linkedin.com/in/ejajulhoque/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-    </div>
-    <div class="photo"><img src="img/profile.jpg" alt="Portrait of Ejajul Hoque" onerror="this.parentNode.textContent='EH'"></div>
-  </div>
+<main class="wrap">
 
-  <!-- =================================================================
-       STATS
-       EDIT: the number in .num and the text in .label.
-       Keep exactly four cards (the layout is 4 across, 2x2 on phones).
-       ================================================================= -->
-  <section aria-label="At a glance">
-    <div class="stats">
-      <div class="stat"><div class="num">6+</div><div class="label">Years of Research</div></div>
-      <div class="stat"><div class="num">3+</div><div class="label">Years of Industrial Experience</div></div>
-      <div class="stat"><div class="num">6</div><div class="label">Publications &amp; Presentations</div></div>
-      <div class="stat"><div class="num">5</div><div class="label">Featured Research Projects</div></div>
-    </div>
-  </section>
+  <!-- ================= RESEARCH =================
+       One card per project. Top-left label = your role.
+       Top-right label (optional) = link to the paper.
+       The "+" opens the longer description and tags. -->
+  <section id="research">
+    <h2>Research</h2>
+    <div class="cards">
 
-  <!-- =================================================================
-       ABOUT
-       EDIT: the three biography paragraphs.
-       ================================================================= -->
-  <section id="about" class="grid">
-    <h2>About</h2>
-    <div>
-      <p>I am originally from Bangladesh and moved to the United States to pursue my graduate studies. My professional background in textile materials engineering and interest in polymers and fibrous materials led me to the field of Materials Science.</p>
-      <p>My research focuses on rheology, materials formulation, structure&ndash;processing&ndash;property relationships, and process optimization. I combine advanced materials characterization with experimental design and data analysis to understand material behavior and address processing challenges.</p>
-      <p>With experience in academic research and industrial manufacturing, I am interested in translating fundamental materials science into practical solutions across coatings and adhesives, polymers and advanced materials, additive manufacturing, consumer products, energy, and manufacturing industries.</p>
-    </div>
-  </section>
-
-  <!-- =================================================================
-       INDUSTRY FOCUS
-       Six target industries, ordered by priority (first card = top focus).
-       EDIT: one <div class="application"> per industry. Keep exactly six
-       so the grid stays 3 x 2 (desktop), 2 x 3 (tablet), 1 x 6 (phone).
-       No menu link on purpose: the script highlights "About" while you
-       are here (see SECTION_ALIAS).
-       ================================================================= -->
-  <section id="industries" class="industries" aria-labelledby="industries-title">
-    <h2 id="industries-title">Industry Focus</h2>
-    <p class="industries-intro">My expertise in rheology, materials formulation, characterization, and process development is applicable to a wide range of industrial materials and manufacturing challenges. The following areas represent direct research experience and potential applications of my transferable technical skills.</p>
-    <div class="applications">
-        <div class="application"><h4>Coatings &amp; Adhesives</h4><p>Flow behavior, particle dispersion, viscoelasticity and cure kinetics.</p></div>
-        <div class="application"><h4>Polymers &amp; Advanced Materials</h4><p>Polymer processing, formulation, crystallization and structure&ndash;property relationships.</p></div>
-        <div class="application"><h4>Additive Manufacturing</h4><p>Photopolymerization, functional resins, printability and process optimization.</p></div>
-        <div class="application"><h4>Consumer Products</h4><p>Complex fluid rheology, formulation, viscosity and structural recovery.</p></div>
-        <div class="application"><h4>Industrial Manufacturing</h4><p>Experimental design, scale-up, SPC, process troubleshooting and optimization.</p></div>
-        <div class="application"><h4>Battery &amp; Energy</h4><p>Electrode and catalyst ink rheology, particle dispersion, slurry formulation and coating behavior.</p></div>
-      </div>
-  </section>
-
-  <!-- =================================================================
-       SKILLS
-       EDIT: one <div> per skill group, one <li> per skill. Keep skills
-       distinct from industry interests.
-       The button jumps to Certifications (inside Achievements).
-       ================================================================= -->
-  <section id="skills" class="grid">
-    <h2>Technical Skills</h2>
-    <div>
-      <div class="skills">
-
-        <div>
-          <h3>Rheology &amp; Complex Fluids</h3>
-          <ul class="interests">
-            <li>Rheometry</li>
-            <li>Shear Rheology</li>
-            <li>Oscillatory Rheology</li>
-            <li>Melt Rheology</li>
-            <li>Suspension Rheology</li>
-            <li>Photo-rheology</li>
-            <li>Viscoelasticity</li>
-            <li>Non-Newtonian Fluids</li>
-            <li>Yield Stress</li>
-            <li>Shear Thinning</li>
-            <li>Thixotropy</li>
-            <li>Gelation &amp; Cure Kinetics</li>
-          </ul>
-        </div>
-
-        <div>
-          <h3>Materials Science &amp; Formulation</h3>
-          <ul class="interests">
-            <li>Thermoplastics</li>
-            <li>Thermosets</li>
-            <li>Elastomers</li>
-            <li>Nanocomposites</li>
-            <li>Colloidal Suspensions</li>
-            <li>Particle Dispersion</li>
-            <li>Polymer &amp; Resin Formulation</li>
-            <li>Polymer Crystallization</li>
-            <li>Photopolymerization</li>
-            <li>Surface Functionalization</li>
-            <li>Structure&ndash;Property Relationships</li>
-          </ul>
-        </div>
-
-        <div>
-          <h3>Materials Characterization</h3>
-          <ul class="interests">
-            <li>Differential Scanning Calorimetry (DSC)</li>
-            <li>Thermogravimetric Analysis (TGA)</li>
-            <li>Dynamic Mechanical Analysis (DMA)</li>
-            <li>Scanning Electron Microscopy (SEM)</li>
-            <li>FTIR Spectroscopy</li>
-            <li>UV-Vis Spectroscopy</li>
-            <li>X-ray Diffraction (XRD)</li>
-            <li>SAXS/WAXS</li>
-            <li>USAXS</li>
-            <li>X-ray Photon Correlation Spectroscopy (XPCS)</li>
-            <li>Tensile Testing</li>
-          </ul>
-        </div>
-
-        <div>
-          <h3>Processing &amp; Manufacturing</h3>
-          <ul class="interests">
-            <li>Polymer Compounding</li>
-            <li>Additive Manufacturing</li>
-            <li>DLP 3D Printing</li>
-            <li>Process Development</li>
-            <li>Product Development</li>
-            <li>Process Scale-Up</li>
-            <li>Process Optimization</li>
-            <li>Process Troubleshooting</li>
-            <li>Textile Wet Processing</li>
-          </ul>
-        </div>
-
-        <div>
-          <h3>Statistical Analysis &amp; Quality Engineering</h3>
-          <ul class="interests">
-            <li>Design of Experiments (DOE)</li>
-            <li>Statistical Process Control (SPC)</li>
-            <li>ANOVA</li>
-            <li>Regression Analysis</li>
-            <li>Hypothesis Testing</li>
-            <li>Lean Six Sigma</li>
-            <li>Statistical Data Analysis</li>
-          </ul>
-        </div>
-
-        <div>
-          <h3>Programming &amp; Software</h3>
-          <ul class="interests">
-            <li>Python</li>
-            <li>SQL</li>
-            <li>NumPy</li>
-            <li>Pandas</li>
-            <li>Matplotlib</li>
-            <li>JMP</li>
-            <li>Minitab</li>
-            <li>OriginPro</li>
-            <li>ImageJ</li>
-          </ul>
-        </div>
-
-      </div>
-
-      <div class="btns cta">
-        <a class="btn" href="#certifications">See my certifications</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- =================================================================
-       RESEARCH PROJECTS (menu label: Research)
-       EDIT: copy one <article class="project"> block per project.
-       Line 1 under the title = your role. Tags = one <span> per tag
-       (5 to 7 reads best). Last line = industrial relevance.
-       Images: img/projectN_1.jpg (left) and img/projectN_2.jpg (right),
-       where N = the card's position (top card = 1). Size 1200 x 750 px,
-       under 400 KB. A single image stays in the left half; a missing
-       file removes its box; no files = no image strip at all.
-       Edit each alt text to describe the figure.
-       ================================================================= -->
-  <section id="projects" class="grid">
-    <h2>Research Projects</h2>
-    <div class="projects">
-
-      <article class="project">
-        <div class="body">
-          <h3>Suspension Rheology and Process Optimization of Nanocomposite Resins</h3>
-          <p class="project-role">Lead Researcher</p>
-          <p>High particle loadings in nanocomposite resins pose significant processing challenges in DLP additive manufacturing. I formulated a model silica&ndash;acrylate suspension to investigate how particle loading, shear thinning, thixotropic recovery, and photopolymerization affect processability and printed-part properties. The study demonstrated successful printing of 4 wt% silica-filled resin beyond conventional viscosity limits and identified the importance of time-dependent flow behavior in predicting printability.</p>
-          <div class="tags"><span>Suspension Rheology</span><span>Colloidal Suspensions</span><span>Particle Dispersion</span><span>Thixotropy</span><span>Photo-rheology</span><span>Resin Formulation</span><span>Nanocomposites</span><span>DLP 3D Printing</span><span>USAXS</span></div>
-          <p class="relevance"><strong>Industrial relevance:</strong> Coatings, adhesives, sealants, battery electrode slurries, conductive inks, and additive manufacturing.</p>
-        </div>
-        <div class="shots">
-          <figure class="shot"><img src="img/project1_1.jpg" loading="lazy" alt="Graphical abstract: can shear rheology predict the quality of a DLP printed part?" onerror="this.parentNode.remove()"></figure>
-          <figure class="shot"><img src="img/project1_2.jpg" loading="lazy" alt="Second figure from the DLP 3D printing project" onerror="this.parentNode.remove()"></figure>
+      <article class="card">
+        <div class="shot"><img src="img/project1.jpg" loading="lazy" alt="Graphical abstract of the suspension rheology study" onerror="this.remove()"></div>
+        <span class="badge role">Lead</span>
+        <a class="badge paper" href="https://doi.org/10.1016/j.addma.2026.105298" target="_blank" rel="noopener">Paper</a>
+        <div class="card-body">
+          <h3>Suspension Rheology of Nanocomposite Resins</h3>
+          <p class="line">Characterized post-shear particle re-aggregation in acrylate resin using photo-rheology.</p>
+          <details class="more">
+            <summary aria-label="More about this project"><svg class="icon"><use href="#i-plus"/></svg></summary>
+            <div class="detail">
+              <p>Photo-rheology was used to characterize particle re-aggregation after shear in a crosslinked acrylate photopolymer resin. A model silica&ndash;acrylate suspension was used to study how particle loading, shear thinning, and thixotropic recovery govern flow behavior and particle re-aggregation after shear.</p>
+              <div class="tags"><span>Thixotropy</span><span>Colloidal Suspensions</span><span>Photo-rheology</span><span>SAXS</span></div>
+            </div>
+          </details>
         </div>
       </article>
 
-      <article class="project">
-        <div class="body">
-          <h3>Process-Induced Microstructure Control of Sustainable Polymers</h3>
-          <p class="project-role">Lead Researcher</p>
-          <p>High crystallinity in polylactic acid (PLA) limits enzymatic degradation. I employed flow-induced crystallization using a shear rheometer to tailor crystalline morphology and investigate structure&ndash;processing&ndash;property relationships. Under the studied conditions, this approach enhanced enzymatic degradation by 8 percentage points.</p>
-          <div class="tags"><span>Melt Rheology</span><span>Flow-Induced Crystallization</span><span>Polymer Processing</span><span>Crystallization Kinetics</span><span>SAXS/WAXS</span><span>Microstructure</span><span>Biodegradable Polymers</span></div>
-          <p class="relevance"><strong>Industrial relevance:</strong> Polymer processing, sustainable packaging, biodegradable biomedical materials, and controlled-degradation polymer products.</p>
-        </div>
-        <div class="shots">
-          <figure class="shot"><img src="img/project2_1.jpg" loading="lazy" alt="Figure 1 from the flow-induced crystallization of PLA project" onerror="this.parentNode.remove()"></figure>
-          <figure class="shot"><img src="img/project2_2.jpg" loading="lazy" alt="Figure 2 from the flow-induced crystallization of PLA project" onerror="this.parentNode.remove()"></figure>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="body">
-          <h3>Surface Functionalization and Antimicrobial Materials Development</h3>
-          <p class="project-role">Lead Researcher</p>
-          <p>Developed antimicrobial cotton textiles using reactive organoselenium compounds while targeting compatibility with conventional textile manufacturing. The modified materials achieved an 8-log reduction in microbial populations of <em>S. aureus</em> and <em>C. albicans</em>.</p>
-          <div class="tags"><span>Surface Functionalization</span><span>Coatings</span><span>Functional Materials</span><span>Chemical Processing</span><span>Antimicrobial Testing</span><span>Product Development</span></div>
-          <p class="relevance"><strong>Industrial relevance:</strong> Biomedical materials, healthcare products, functional coatings, consumer products, and technical textiles.</p>
-        </div>
-        <div class="shots">
-          <figure class="shot"><img src="img/project3_1.jpg" loading="lazy" alt="Figure 1 from the organoselenium antimicrobial textiles project" onerror="this.parentNode.remove()"></figure>
-          <figure class="shot"><img src="img/project3_2.jpg" loading="lazy" alt="Figure 2 from the organoselenium antimicrobial textiles project" onerror="this.parentNode.remove()"></figure>
+      <article class="card">
+        <div class="shot"><img src="img/project2.jpg" loading="lazy" alt="Figure from the PLA crystallization study" onerror="this.remove()"></div>
+        <span class="badge role">Lead</span>
+        <div class="card-body">
+          <h3>Flow-Induced Crystallization of PLA</h3>
+          <p class="line">Shear-tuned crystal structure raised enzymatic degradation by 8 points.</p>
+          <details class="more">
+            <summary aria-label="More about this project"><svg class="icon"><use href="#i-plus"/></svg></summary>
+            <div class="detail">
+              <p>High crystallinity limits PLA degradation. A shear rheometer was used to tailor crystalline morphology and map structure&ndash;processing&ndash;property relationships.</p>
+              <div class="tags"><span>Melt Rheology</span><span>SAXS/WAXS</span><span>Biodegradable Polymers</span></div>
+            </div>
+          </details>
         </div>
       </article>
 
-      <article class="project">
-        <div class="body">
-          <h3>Cure Kinetics, Gelation, and Network Formation in Soft Materials</h3>
-          <p class="project-role">Contributing Researcher</p>
-          <p>Investigated network formation in PDMS bottlebrush elastomers using time-resolved rheology during catalytic curing. The study revealed the influence of polymer architecture on critical gel structure and identified universal network formation behavior through time-cure superposition.</p>
-          <div class="tags"><span>Cure Kinetics</span><span>Gelation</span><span>Viscoelasticity</span><span>Oscillatory Rheology</span><span>Elastomers</span><span>Polymer Networks</span><span>Time-Cure Superposition</span></div>
-          <p class="relevance"><strong>Industrial relevance:</strong> Adhesives, sealants, silicone materials, hydrogels, personal care products, and thermoset formulations.</p>
-        </div>
-        <div class="shots">
-          <figure class="shot"><img src="img/project4_1.jpg" loading="lazy" alt="Figure 1 from the PDMS bottlebrush elastomer project" onerror="this.parentNode.remove()"></figure>
-          <figure class="shot"><img src="img/project4_2.jpg" loading="lazy" alt="Figure 2 from the PDMS bottlebrush elastomer project" onerror="this.parentNode.remove()"></figure>
+      <article class="card">
+        <div class="shot"><img src="img/project3.jpg" loading="lazy" alt="Figure from the antimicrobial textiles study" onerror="this.remove()"></div>
+        <span class="badge role">Lead</span>
+        <a class="badge paper" href="https://doi.org/10.3390/molecules28176381" target="_blank" rel="noopener">Paper</a>
+        <div class="card-body">
+          <h3>Antimicrobial Cotton Textiles</h3>
+          <p class="line">8-log reduction of <em>S. aureus</em> and <em>C. albicans</em>.</p>
+          <details class="more">
+            <summary aria-label="More about this project"><svg class="icon"><use href="#i-plus"/></svg></summary>
+            <div class="detail">
+              <p>Reactive organoselenium compounds were applied to cotton while staying compatible with conventional textile manufacturing.</p>
+              <div class="tags"><span>Surface Functionalization</span><span>Coatings</span><span>Antimicrobial Testing</span></div>
+            </div>
+          </details>
         </div>
       </article>
 
-      <article class="project">
-        <div class="body">
-          <h3>Particle Dynamics and Microstructural Behavior in Filled Elastomers</h3>
-          <p class="project-role">Contributing Researcher</p>
-          <p>Investigated filler particle transport within rubber matrices under simulated tire&ndash;road contact conditions using X-ray photon correlation spectroscopy (XPCS) to understand particle dynamics under mechanical loading.</p>
-          <div class="tags"><span>Particle Dynamics</span><span>Filled Elastomers</span><span>Nanocomposites</span><span>XPCS</span><span>Synchrotron Characterization</span><span>Microstructural Analysis</span></div>
-          <p class="relevance"><strong>Industrial relevance:</strong> Tire manufacturing, rubber compounds, reinforced polymers, composites, and advanced materials characterization.</p>
+      <article class="card">
+        <div class="shot"><img src="img/project4.jpg" loading="lazy" alt="Figure from the PDMS bottlebrush gelation study" onerror="this.remove()"></div>
+        <span class="badge role">Contributor</span>
+        <a class="badge paper" href="https://doi.org/10.1002/marc.202401072" target="_blank" rel="noopener">Paper</a>
+        <div class="card-body">
+          <h3>Gelation in PDMS Bottlebrush Elastomers</h3>
+          <p class="line">Time&ndash;cure superposition reveals universal network formation.</p>
+          <details class="more">
+            <summary aria-label="More about this project"><svg class="icon"><use href="#i-plus"/></svg></summary>
+            <div class="detail">
+              <p>Time-resolved rheology during catalytic curing showed how polymer architecture sets the critical gel structure.</p>
+              <div class="tags"><span>Cure Kinetics</span><span>Viscoelasticity</span><span>Polymer Networks</span></div>
+            </div>
+          </details>
         </div>
-        <div class="shots">
-          <figure class="shot"><img src="img/project5_1.jpg" loading="lazy" alt="Figure 1 from the tire filler transport project" onerror="this.parentNode.remove()"></figure>
-          <figure class="shot"><img src="img/project5_2.jpg" loading="lazy" alt="Figure 2 from the tire filler transport project" onerror="this.parentNode.remove()"></figure>
+      </article>
+
+      <article class="card">
+        <div class="shot"><img src="img/project5.jpg" loading="lazy" alt="Figure from the tire filler transport study" onerror="this.remove()"></div>
+        <span class="badge role">Contributor</span>
+        <div class="card-body">
+          <h3>Filler Dynamics in Tire Rubber</h3>
+          <p class="line">XPCS tracks particle motion under tire&ndash;road loading.</p>
+          <details class="more">
+            <summary aria-label="More about this project"><svg class="icon"><use href="#i-plus"/></svg></summary>
+            <div class="detail">
+              <p>Filler particle transport in rubber matrices was studied under simulated contact conditions using X-ray photon correlation spectroscopy.</p>
+              <div class="tags"><span>XPCS</span><span>Filled Elastomers</span><span>Synchrotron</span></div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- ONGOING projects: same card, own row. Copy this block for more. -->
+    <h3 class="sub">Ongoing</h3>
+    <div class="cards">
+
+      <article class="card">
+        <div class="shot"><img src="img/project6.jpg" loading="lazy" alt="Figure from the confined colloidal systems project" onerror="this.remove()"></div>
+        <span class="badge role">Ongoing</span>
+        <div class="card-body">
+          <h3>Microstructure Evolution in Confined Colloidal Systems</h3>
+          <p class="line">How polymerization reshapes particle microstructure under confinement.</p>
+          <details class="more">
+            <summary aria-label="More about this project"><svg class="icon"><use href="#i-plus"/></svg></summary>
+            <div class="detail">
+              <p>Polymerization-induced microstructural evolution in confined colloidal systems. Full title: Polymerization-Induced Microstructural Evolution in Confined Colloidal Systems.</p>
+              <div class="tags"><span>Colloidal Suspensions</span><span>Polymerization</span><span>Microstructure</span><span>Confinement</span></div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="shot"><img src="img/project8.jpg" loading="lazy" alt="Figure from the epoxy temperature-dependent viscosity project" onerror="this.remove()"></div>
+        <span class="badge role">Ongoing</span>
+        <div class="card-body">
+          <h3>Temperature-Dependent Rheology of Epoxy Resin</h3>
+          <p class="line">Building an Arrhenius viscosity model for uncured DGEBA epoxy to guide processing temperatures.</p>
+          <details class="more">
+            <summary aria-label="More about this project"><svg class="icon"><use href="#i-plus"/></svg></summary>
+            <div class="detail">
+              <p>Temperature-dependent rheology and predictive viscosity modeling of epoxy resin. Investigates how temperature and shear rate affect the flow of uncured DGEBA epoxy, and develops and validates an Arrhenius-based model to determine the activation energy of viscous flow and identify suitable processing temperatures.</p>
+              <div class="tags"><span>Arrhenius Model</span><span>Activation Energy</span><span>Viscosity Modeling</span><span>DGEBA Epoxy</span></div>
+            </div>
+          </details>
         </div>
       </article>
 
     </div>
   </section>
 
-  <!-- =================================================================
-       EXPERIENCE (newest first)
-       EDIT: copy one <div class="item"> block per role. One <li> per bullet.
-       ================================================================= -->
-  <section id="experience" class="grid">
-    <h2>Experience</h2>
-    <div class="timeline">
-
-      <div class="item">
-        <time>August 2023 &ndash; Present</time>
-        <h3>Graduate Research Assistant</h3>
-        <div class="where">Chemical and Environmental Engineering, University of Cincinnati</div>
-        <ul>
-          <li>Lead funded materials research projects involving experimental design, formulation, characterization, data analysis, and technical reporting.</li>
-          <li>Investigate rheological behavior, particle dispersion, viscoelasticity, and structure&ndash;processing&ndash;property relationships in polymeric materials and colloidal suspensions.</li>
-          <li>Evaluate the effects of composition and processing conditions on microstructure, processability, and material performance.</li>
-          <li>Characterize materials using rheometry, thermal analysis (DSC, TGA), spectroscopy (FTIR), mechanical testing, and synchrotron-based X-ray scattering (SAXS/WAXS).</li>
-          <li>Apply statistical analysis and experimental design to materials development and process optimization.</li>
-          <li>Collaborate across research groups on conceptualization, data interpretation, and publications.</li>
-          <li>Mentor undergraduate researchers and train new lab members in instrument operation and laboratory safety.</li>
-        </ul>
-      </div>
-
-      <div class="item">
-        <time>August 2022 &ndash; August 2023</time>
-        <h3>Graduate Teaching Assistant</h3>
-        <div class="where">Mechanical, Materials and Industrial Engineering, University of Cincinnati</div>
-        <ul>
-          <li>Supported undergraduate lectures and laboratory courses, helping students with engineering concepts, experimental procedures, and data collection.</li>
-          <li>Held office hours and graded assignments and lab reports, giving technical feedback on analysis, documentation, and problem-solving.</li>
-        </ul>
-      </div>
-
-      <div class="item">
-        <time>January 2020 &ndash; August 2022</time>
-        <h3>Graduate Research Assistant</h3>
-        <div class="where">Fiber and Biopolymer Research Institute, Texas Tech University</div>
-        <ul>
-          <li>Developed and evaluated antimicrobial functional materials using surface functionalization, pad&ndash;cure, and exhaustion processes for healthcare and wound-healing applications.</li>
-          <li>Evaluated antimicrobial material functionality in collaboration with an industrial startup and the TTU Health Sciences Center to assess commercialization potential.</li>
-        </ul>
-      </div>
-
-      <div class="item">
-        <time>March 2018 &ndash; November 2019</time>
-        <h3>Executive, R&amp;D</h3>
-        <div class="where">Hameem Textiles Limited, Bangladesh</div>
-        <ul>
-          <li>Evaluated customer samples and material specifications, sourced raw materials, and supported product development from laboratory samples to pilot-scale production.</li>
-          <li>Partnered with Marketing and cross-functional teams to turn buyer requirements into product concepts and supported technical presentations at international textile fairs.</li>
-        </ul>
-      </div>
-
-      <div class="item">
-        <time>February 2016 &ndash; February 2018</time>
-        <h3>Jr. Executive, Production</h3>
-        <div class="where">Denim Expert Limited, Bangladesh</div>
-        <ul>
-          <li>Managed denim washing and chemical wet-processing operations, production formulations, process parameters, chemical inventory, and manufacturing teams to meet quality and delivery targets.</li>
-          <li>Collaborated with Sample Development and Quality Control on laboratory-to-production scale-up, process troubleshooting, quality control, and defect reduction.</li>
-        </ul>
-      </div>
-
-    </div>
+  <!-- ================= SKILLS =================
+       One short row. Add or remove <li> freely. -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <ul class="chips">
+      <li>Rheometry</li>
+      <li>Formulation</li>
+      <li>SAXS / WAXS</li>
+      <li>DSC / TGA / FTIR</li>
+      <li>Experimental Design</li>
+      <li>Statistical Analysis</li>
+      <li>Process Optimization</li>
+    </ul>
   </section>
 
-  <!-- =================================================================
-       EDUCATION (newest first)
-       EDIT: copy one <div class="item"> block per degree.
-       ================================================================= -->
-  <section id="education" class="grid">
-    <h2>Education</h2>
-    <div class="timeline">
+  <!-- ================= PUBLICATIONS =================
+       Left badge = venue + year. Your name is wrapped in <b>. -->
+  <section id="publications">
+    <h2>Publications</h2>
+    <ul class="pubs">
+      <li>
+        <span class="where">Addit. Manuf. 2026</span>
+        <div>
+          <div class="title"><a href="https://doi.org/10.1016/j.addma.2026.105298" target="_blank" rel="noopener">Rheological insights into vat photopolymerization 3D printing of colloidal suspensions</a></div>
+          <div class="authors"><b>Hoque, E.</b>, Klear, A., et al.</div>
+        </div>
+      </li>
+      <li>
+        <span class="where">Macromol. Rapid Commun. 2025</span>
+        <div>
+          <div class="title"><a href="https://doi.org/10.1002/marc.202401072" target="_blank" rel="noopener">Gelation dynamics in polydimethylsiloxane bottlebrush elastomers</a></div>
+          <div class="authors">Barber, S., <b>Hoque, E.</b>, et al.</div>
+        </div>
+      </li>
+      <li>
+        <span class="where">Molecules 2023</span>
+        <div>
+          <div class="title"><a href="https://doi.org/10.3390/molecules28176381" target="_blank" rel="noopener">Antimicrobial coatings for medical textiles via reactive organo-selenium compounds</a></div>
+          <div class="authors"><b>Hoque, E.</b>, Tran, P., et al.</div>
+        </div>
+      </li>
+      <li>
+        <span class="where">Text. Res. J. 2023</span>
+        <div>
+          <div class="title"><a href="https://doi.org/10.1177/00405175221107400" target="_blank" rel="noopener">Review of foam applications on cotton textiles</a></div>
+          <div class="authors"><b>Hoque, E.</b>, Acharya, S., et al.</div>
+        </div>
+      </li>
+    </ul>
 
-      <div class="item">
-        <time>August 2022 &ndash; December 2027 (Expected)</time>
-        <h3>Ph.D. in Materials Science</h3>
-        <div class="where">University of Cincinnati</div>
-        <p>GPA: 3.65 / 4.00</p>
-        <p>Supervisor: Dr. Benjamin M. Yavitt</p>
-      </div>
-
-      <div class="item">
-        <time>January 2020 &ndash; August 2022</time>
-        <h3>M.Sc. in Fibers &amp; Textiles</h3>
-        <div class="where">Texas Tech University</div>
-        <p>GPA: 4.00 / 4.00</p>
-        <p>Thesis: Application of organoselenium compounds to cotton textiles to impart antimicrobial property.</p>
-      </div>
-
-      <div class="item">
-        <time>January 2011 &ndash; November 2015</time>
-        <h3>B.Sc. in Textile Engineering</h3>
-        <div class="where">University of Dhaka, Bangladesh</div>
-        <p>GPA: 3.76 / 4.00</p>
-        <p>Thesis: Functionalization of cotton textiles for salt-free, eco-friendly dyeing.</p>
-      </div>
-
-    </div>
+    <h3 class="sub">Presentations</h3>
+    <ul class="pubs">
+      <li>
+        <span class="where">ACS CERM 2026</span>
+        <div>
+          <div class="title">Rheology-guided flow-induced crystallization of poly(lactic acid) for controlled crystalline structure and degradation</div>
+          <div class="authors">Cincinnati, OH</div>
+        </div>
+      </li>
+      <li>
+        <span class="where">Soc. Rheology 2025</span>
+        <div>
+          <div class="title">A rheological perspective on digital light projection printability of colloidal suspensions</div>
+          <div class="authors">Santa Fe, NM</div>
+        </div>
+      </li>
+    </ul>
+    <a class="more-link" href="https://scholar.google.com/citations?hl=en&amp;user=i316QE8AAAAJ" target="_blank" rel="noopener">All publications on Google Scholar</a>
   </section>
 
-  <!-- =================================================================
-       SELECTED PUBLICATIONS AND PRESENTATIONS
-       Two groups: Journal Articles and Presentations. Newest first.
-       EDIT: copy one <li> per entry.
-       Article pattern:
-         Authors. &ldquo;Title.&rdquo; <em>Journal</em>, Year. DOI link
-       Presentation pattern:
-         &ldquo;Title,&rdquo; <em>Meeting</em>, City, Year.
-       The menu link stays "Publications" (href="#publications").
-       ================================================================= -->
-  <section id="publications" class="grid">
-    <h2>Selected Publications &amp; Presentations</h2>
-    <div>
-
-      <!-- Journal Articles -->
-      <div class="achv-group">
-        <h3>Journal Articles</h3>
-        <ul class="pubs">
+  <!-- ================= EXPERIENCE + EDUCATION =================
+       One line of description per entry. Newest first. -->
+  <section id="experience">
+    <div class="two">
+      <div>
+        <h2>Experience</h2>
+        <ul class="timeline">
           <li>
-            Hoque, E., Klear, A., et al. &ldquo;Rheological insights into vat photopolymerization 3D printing of colloidal suspensions.&rdquo; <em>Additive Manufacturing</em>, 2026.
-            <a href="https://doi.org/10.1016/j.addma.2026.105298" target="_blank" rel="noopener">https://doi.org/10.1016/j.addma.2026.105298</a>
+            <time>Aug 2022 &ndash; Present</time><strong>University of Cincinnati</strong>
+            <ul class="roles">
+              <li><strong>Graduate Research Assistant</strong><time>Aug 2023 &ndash; Present</time><em>Rheology and formulation of polymers and colloidal suspensions</em></li>
+              <li><strong>Graduate Teaching Assistant</strong><time>Aug 2022 &ndash; Aug 2023</time><em>Undergraduate lectures and lab courses</em></li>
+            </ul>
           </li>
-          <li>
-            Barber, S., Hoque, E., et al. &ldquo;Gelation dynamics in polydimethylsiloxane bottlebrush elastomers.&rdquo; <em>Macromolecular Rapid Communications</em>, 2025.
-            <a href="https://doi.org/10.1002/marc.202401072" target="_blank" rel="noopener">https://doi.org/10.1002/marc.202401072</a>
-          </li>
-          <li>
-            Hoque, E., Tran, P., et al. &ldquo;Antimicrobial coatings for medical textiles via reactive organo-selenium compounds.&rdquo; <em>Molecules</em>, 2023.
-            <a href="https://doi.org/10.3390/molecules28176381" target="_blank" rel="noopener">https://doi.org/10.3390/molecules28176381</a>
-          </li>
-          <li>
-            Hoque, E., Acharya, S., et al. &ldquo;Review of foam applications on cotton textiles.&rdquo; <em>Textile Research Journal</em>, 2023.
-            <a href="https://doi.org/10.1177/00405175221107400" target="_blank" rel="noopener">https://doi.org/10.1177/00405175221107400</a>
-          </li>
-        </ul>
-        <p><a href="https://scholar.google.com/citations?hl=en&amp;user=i316QE8AAAAJ" target="_blank" rel="noopener">View all on Google Scholar &rarr;</a></p>
-      </div>
-
-      <!-- Presentations -->
-      <div class="achv-group">
-        <h3>Presentations</h3>
-        <ul class="pubs">
-          <li>
-            &ldquo;Rheology-guided flow-induced crystallization of poly(lactic acid) for controlled crystalline structure and degradation,&rdquo; <em>ACS Central Regional Meeting</em>, Cincinnati, OH, 2026.
-          </li>
-          <li>
-            &ldquo;A rheological perspective on digital light projection printability of colloidal suspensions,&rdquo; <em>Society of Rheology Annual Meeting</em>, Santa Fe, NM, 2025.
-          </li>
+          <li><time>Jan 2020 &ndash; Aug 2022</time><strong>Texas Tech University</strong><em>Graduate Research Assistant: antimicrobial functional textiles for healthcare</em></li>
+          <li><time>Mar 2018 &ndash; Nov 2019</time><strong>Hameem Textiles Limited</strong><em>Executive, R&amp;D: product development from lab samples to pilot scale</em></li>
+          <li><time>Feb 2016 &ndash; Feb 2018</time><strong>Denim Expert Limited</strong><em>Jr. Executive, Production: wet processing and lab-to-production scale-up</em></li>
         </ul>
       </div>
-
-    </div>
-  </section>
-
-  <!-- =================================================================
-       ACHIEVEMENTS
-       Three groups: Awards & Honors, Fellowships & Scholarships,
-       Certifications. Newest first inside each group.
-       EDIT: copy one <li> per entry. Pattern:
-         <strong>Title</strong>
-         <div class="status">Organization &middot; Month YYYY</div>
-       The Certifications group has id="certifications" (target of the
-       "See my certifications" button in Skills).
-       Not in the top menu on purpose: the script highlights
-       "Publications" while you are here (see SECTION_ALIAS).
-       ================================================================= -->
-  <section id="achievements" class="grid">
-    <h2>Achievements</h2>
-    <div>
-
-      <!-- Awards & Honors -->
-      <div class="achv-group">
-        <h3>Awards &amp; Honors</h3>
-        <ul class="pubs">
-          <li>
-            <strong>Graduate Student Engineer of the Month (April 2027)</strong>
-            <div class="status">University of Cincinnati &middot; July 2026</div>
-          </li>
-          <li>
-            <strong>Best Poster Award (2nd Place)</strong>
-            <div class="status">Ohio Polymer and Soft Matter Symposium, Cleveland, OH &middot; May 2024</div>
-          </li>
+      <div>
+        <h2>Education</h2>
+        <ul class="timeline">
+          <li><time>2022 &ndash; Dec 2027 (expected)</time><strong>University of Cincinnati</strong><em>Ph.D. in Materials Science</em></li>
+          <li><time>2020 &ndash; 2022</time><strong>Texas Tech University</strong><em>M.Sc. in Fibers &amp; Textiles</em></li>
+          <li><time>2011 &ndash; 2015</time><strong>University of Dhaka</strong><em>B.Sc. in Textile Engineering</em></li>
         </ul>
-      </div>
-
-      <!-- Fellowships & Scholarships -->
-      <div class="achv-group">
-        <h3>Fellowships &amp; Scholarships</h3>
-        <ul class="pubs">
-          <li>
-            <strong>Society of Rheology Travel Grant</strong>
-            <div class="status">Society of Rheology &middot; June 2025</div>
-          </li>
-          <li>
-            <strong>GSG Research Fellowship</strong>
-            <div class="status">University of Cincinnati &middot; April 2024</div>
-          </li>
-          <li>
-            <strong>Bangladesh-Sweden Trust Fund Travel Grant</strong>
-            <div class="status">Government of Bangladesh &middot; December 2022</div>
-          </li>
-          <li>
-            <strong>Study Abroad Competitive Scholarship</strong>
-            <div class="status">Texas Tech University &middot; January 2022</div>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Certifications -->
-      <div class="achv-group" id="certifications">
-        <h3>Certifications &amp; Micro-Credentials</h3>
-        <ul class="pubs">
-          <!-- Hidden until completed: uncomment and add the Coursera share link
-          <li>
-            <strong>SQL Fundamentals for Data Analysts</strong>
-            <div class="status">January 2027 &middot; Corporate Finance Institute (Coursera) &middot; <a href="" target="_blank" rel="noopener">View credential</a></div>
-          </li>
-          -->
-          <li>
-            <strong>Foundations of Python 2: Working with Data</strong>
-            <div class="status">November 2026 &middot; University of Cincinnati &middot; <a href="https://www.credly.com/badges/883ee2ca-f77c-4070-a25e-bc056522f267/public_url" target="_blank" rel="noopener">View credential</a></div>
-          </li>
-          <li>
-            <strong>Design of Experiments Specialization</strong>
-            <div class="status">November 2026 &middot; Arizona State University (Coursera) &middot; <a href="https://coursera.org/share/a89f328dbc00f9e47bbc64ff678577a5" target="_blank" rel="noopener">View credential</a></div>
-          </li>
-          <li>
-            <strong>Data Analytics for Lean Six Sigma</strong>
-            <div class="status">September 2026 &middot; University of Amsterdam (Coursera) &middot; <a href="https://coursera.org/share/378bd1408a2f04ba7488227d34dd39a6" target="_blank" rel="noopener">View credential</a></div>
-          </li>
-          <li>
-            <strong>Minitab Data Analysis Expert</strong>
-            <div class="status">August 2026 &middot; Six Sigma Academy Amsterdam &middot; <a href="https://www.virtualbadge.io/certificate-validator?credential=9f9ff117-35bf-4653-8c55-b65450b1d8d4" target="_blank" rel="noopener">View credential</a></div>
-          </li>
-          <li>
-            <details>
-              <summary>
-                <strong>Statistical Thinking for Industrial Problem Solving (STIPS)</strong>
-                <span class="status">July 2026 &middot; SAS (JMP Statistical Discovery) &middot; 7 course badges &middot; <span class="toggle-hint">Show modules</span></span>
-              </summary>
-              <ul class="modules">
-              <li>
-                <span class="mod-name">Statistical Thinking and Problem Solving</span>
-                <div class="status">March 2026 &middot; <a href="https://www.credly.com/badges/1e57306f-4c6b-46d9-b5a3-280a876f775d/public_url" target="_blank" rel="noopener">View credential</a></div>
-              </li>
-              <li>
-                <span class="mod-name">Exploratory Data Analysis</span>
-                <div class="status">March 2026 &middot; <a href="https://www.credly.com/badges/06e33527-6be2-435a-ba9b-7ee15fcec548/public_url" target="_blank" rel="noopener">View credential</a></div>
-              </li>
-              <li>
-                <span class="mod-name">Quality Methods</span>
-                <div class="status">April 2026 &middot; <a href="https://www.credly.com/badges/6f94fa26-a1b7-4749-bc97-262b3f569b6b/public_url" target="_blank" rel="noopener">View credential</a></div>
-              </li>
-              <li>
-                <span class="mod-name">Decision Making with Data</span>
-                <div class="status">June 2026 &middot; <a href="https://www.credly.com/badges/c1733c5c-22ed-4da7-9d3f-df3a8c9c7620/public_url" target="_blank" rel="noopener">View credential</a></div>
-              </li>
-              <li>
-                <span class="mod-name">Correlation and Regression</span>
-                <div class="status">July 2026 &middot; <a href="https://www.credly.com/badges/06f3a00d-005d-438a-9a8d-a5baadebca2b/public_url" target="_blank" rel="noopener">View credential</a></div>
-              </li>
-              <li>
-                <span class="mod-name">Design of Experiments</span>
-                <div class="status">July 2026 &middot; <a href="https://www.credly.com/badges/4e5109fb-c008-4ba2-96ee-6104384c32b4/public_url" target="_blank" rel="noopener">View credential</a></div>
-              </li>
-              <li>
-                <span class="mod-name">Predictive Modeling and Text Mining</span>
-                <div class="status">July 2026 &middot; <a href="https://www.credly.com/badges/e4f31837-604d-46eb-918c-1f6738a4a8aa/public_url" target="_blank" rel="noopener">View credential</a></div>
-              </li>
-              </ul>
-            </details>
-          </li>
-          <li>
-            <strong>Ohio-Southwest Alliance on Semiconductors &amp; Integrated Scalable Manufacturing (OASiS) Foundations Program</strong>
-            <div class="status">July 2024 &middot; University of Cincinnati &middot; <a href="https://www.credly.com/badges/3382aba5-354c-4764-a67f-e615ec47078d/public_url" target="_blank" rel="noopener">View credential</a></div>
-          </li>
-        </ul>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- =================================================================
-       FEATURED PHOTOS (carousel)
-       EDIT: to add a photo, copy one <figure class="reel-slide"> block.
-       Change the file name, alt text, and caption. The "1 / 5" counter
-       updates itself. Photo size: 1200 x 750 px (16:10), under 400 KB.
-       If a file is missing, the green-teal placeholder shows.
-       ================================================================= -->
-  <section id="featured" class="featured" aria-label="Featured photos">
-    <h2 class="featured-title">Featured Photos</h2>
-
-    <div class="reel" role="region" aria-roledescription="carousel" aria-label="Photo carousel" tabindex="0">
-      <div class="reel-track">
-
-        <figure class="reel-slide">
-          <img src="img/featured1.jpg" loading="lazy" alt="Presenting research at ACS CERM, Cincinnati" decoding="async" onerror="this.remove()">
-          <span class="reel-count"></span>
-          <figcaption>Presenting research at ACS CERM, Cincinnati, OH (11/2026)</figcaption>
-        </figure>
-
-        <figure class="reel-slide">
-          <img src="img/featured2.jpg" loading="lazy" alt="Working at Brookhaven National Laboratory, Upton, NY" decoding="async" onerror="this.remove()">
-          <span class="reel-count"></span>
-          <figcaption>Working at Brookhaven National Laboratory, Upton, NY (11/2025)</figcaption>
-        </figure>
-
-        <figure class="reel-slide">
-          <img src="img/featured3.jpg" loading="lazy" alt="GSEoM Award, CEAS, University of Cincinnati" decoding="async" onerror="this.remove()">
-          <span class="reel-count"></span>
-          <figcaption>GSEoM Award, CEAS-University of Cincinnati (4/2027)</figcaption>
-        </figure>
-      
-        <figure class="reel-slide">
-          <img src="img/featured4.jpg" loading="lazy" alt="Biopolymer Research Group, Texas Tech University" decoding="async" onerror="this.remove()">
-          <span class="reel-count"></span>
-          <figcaption>Biopolymer Research Group, Texas Tech University (8/2022)</figcaption>
-        </figure>
-
-        <figure class="reel-slide">
-          <img src="img/featured5.jpg" loading="lazy" alt="Presenting research at the SOR Conference, Austin" decoding="async" onerror="this.remove()">
-          <span class="reel-count"></span>
-          <figcaption>Presenting research at SOR Conference, Austin, TX (10/2024)</figcaption>
-        </figure>
-
-      </div>
-      <button class="reel-btn prev" type="button" aria-label="Previous photo">&#8249;</button>
-      <button class="reel-btn next" type="button" aria-label="Next photo">&#8250;</button>
-    </div>
-  </section>
-
-  <!-- =================================================================
-       CONTACT
-       EDIT: intro line, email in the mailto link and title, LinkedIn URL,
-       location. To add another icon button, copy one <a class="icon-btn">.
-       ================================================================= -->
-  <section id="contact" class="grid">
-    <h2>Contact</h2>
-    <div class="contact-body">
-      <p>Open to Summer 2027 internships, industry collaborations, and full-time materials R&amp;D or process engineering opportunities following my expected graduation in December 2027.</p>
-
-      <div class="contact-icons">
-        <a class="icon-btn" href="mailto:ejajulhoque@gmail.com" aria-label="Email" title="ejajulhoque@gmail.com">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-            <polyline points="22,6 12,13 2,6"/>
-          </svg>
-        </a>
-        <a class="icon-btn" href="https://linkedin.com/in/ejajulhoque/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-            <rect x="2" y="9" width="4" height="12"/>
-            <circle cx="4" cy="4" r="2"/>
-          </svg>
-        </a>
-      </div>
-
-      <div class="contact-loc">
-        <span class="icon-btn" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-            <circle cx="12" cy="10" r="3"/>
-          </svg>
-        </span>
-        <span>Cincinnati, OH</span>
       </div>
     </div>
   </section>
 
 </main>
 
-<!-- FOOTER. EDIT: update the year and the "Last updated" date (both the
-     datetime="YYYY-MM-DD" value and the visible MM/DD/YYYY) when you publish. -->
-<footer>
+<footer id="contact">
   <div class="wrap">
-    <p class="footer-text">
-      &copy; 2026 Ejajul Hoque. All rights reserved.
-      <span class="footer-sep" aria-hidden="true">|</span>
-      Last updated: <time datetime="2026-12-18">12/18/2026</time>
-    </p>
+    <p>Open to Summer 2027 internships and full-time materials R&amp;D or process engineering roles after December 2027.</p>
+    <p><a href="mailto:ejajulhoque@gmail.com">ejajulhoque@gmail.com</a> &middot; Cincinnati, OH</p>
+    <p>&copy; 2026 Ejajul Hoque</p>
   </div>
 </footer>
 
-<script>
-'use strict';
-
-/* =====================================================================
-   THEME TOGGLE
-   Switches light/dark, updates the button icon, and remembers the choice
-   (the saved choice is applied by the small script in <head>).
-   ===================================================================== */
-(function(){
-  var root = document.documentElement;
-  var btn = document.getElementById('theme');
-  if (!btn) return;
-
-  function isDark(){
-    var t = root.getAttribute('data-theme');
-    return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  }
-  var SUN  = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
-  var MOON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
-  function paint(){
-    var dark = isDark();
-    btn.innerHTML = dark ? MOON : SUN;   // icon shows the current mode
-    btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-  }
-
-  btn.addEventListener('click', function(){
-    root.setAttribute('data-theme', isDark() ? 'light' : 'dark');
-    try { localStorage.setItem('portfolio-theme', root.getAttribute('data-theme')); } catch (e) {}
-    paint();
-  });
-  paint();
-})();
-
-/* =====================================================================
-   MOBILE MENU
-   Opens and closes the dropdown when the menu is collapsed; closes after
-   a link is tapped.
-   ===================================================================== */
-(function(){
-  var menu = document.getElementById('menu');
-  var links = document.getElementById('links');
-  if (!menu || !links) return;
-
-  menu.addEventListener('click', function(){
-    var open = links.classList.toggle('open');
-    menu.setAttribute('aria-expanded', open);
-    menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  });
-  links.addEventListener('click', function(){
-    links.classList.remove('open');
-    menu.setAttribute('aria-expanded', false);
-    menu.setAttribute('aria-label', 'Open menu');
-  });
-})();
-
-/* =====================================================================
-   SCROLL PROGRESS BAR + ACTIVE MENU LINK
-   EDIT:
-     SECTION_ALIAS  a section without its own menu link borrows another
-                    link's highlight. Format: { 'section-id': 'menu-id' }
-                    (Industry Focus highlights About; Achievements and Featured Photos
-                    highlight Publications).
-     SWITCH_OFFSET  pixels from the top where the next section "takes
-                    over" the highlight. Larger = switches sooner.
-   ===================================================================== */
-(function(){
-  var SECTION_ALIAS = { 'industries': 'about', 'achievements': 'publications', 'featured': 'publications' };
-  var SWITCH_OFFSET = 100;
-
-  var bar = document.getElementById('progress');
-  var sections = [].slice.call(document.querySelectorAll('main section[id]'));
-  var navLinks = [].slice.call(document.querySelectorAll('#links a'));
-  var ticking = false;
-  if (!bar) return;
-
-  function update(){
-    var doc = document.documentElement;
-    var max = doc.scrollHeight - doc.clientHeight;
-    bar.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + '%';
-
-    var current = '';
-    sections.forEach(function(s){
-      if (s.getBoundingClientRect().top <= SWITCH_OFFSET) current = s.id;
-    });
-    if (sections.length && window.innerHeight + window.scrollY >= doc.scrollHeight - 2){
-      current = sections[sections.length - 1].id;   // bottom of page = last section
-    }
-    current = SECTION_ALIAS[current] || current;
-
-    navLinks.forEach(function(a){
-      var on = a.getAttribute('href') === '#' + current;
-      a.classList.toggle('active', on);
-      if (on) a.setAttribute('aria-current', 'true');
-      else a.removeAttribute('aria-current');
-    });
-    ticking = false;
-  }
-
-  function onScroll(){
-    if (!ticking){ ticking = true; requestAnimationFrame(update); }
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  update();
-})();
-
-/* =====================================================================
-   FEATURED PHOTOS CAROUSEL
-   Controls: arrow buttons, left/right arrow keys, swipe, click a side
-   photo. The counter ("1 / 5") and slide labels are filled in here, so
-   adding or removing a slide in the HTML needs no script changes.
-   ===================================================================== */
-(function(){
-  var reel = document.querySelector('.reel');
-  if (!reel) return;
-
-  var track = reel.querySelector('.reel-track');
-  var slides = [].slice.call(track.children);
-  var n = slides.length, i = 0, swiped = false, startX = null;
-
-  slides.forEach(function(s, k){
-    s.querySelector('.reel-count').textContent = (k + 1) + ' / ' + n;
-    s.setAttribute('role', 'group');
-    s.setAttribute('aria-roledescription', 'slide');
-    s.setAttribute('aria-label', (k + 1) + ' of ' + n);
-    s.addEventListener('click', function(){
-      if (swiped){ swiped = false; return; }   // ignore the click that ends a swipe
-      if (k !== i) go(k);
-    });
-  });
-
-  function place(){                            // centers the active slide
-    var s = slides[i];
-    var x = s.offsetLeft + s.offsetWidth / 2 - reel.clientWidth / 2;
-    track.style.transform = 'translateX(' + (-x) + 'px)';
-  }
-  function update(){
-    slides.forEach(function(s, k){
-      var on = k === i;
-      s.classList.toggle('is-active', on);
-      s.setAttribute('aria-hidden', on ? 'false' : 'true');
-    });
-    place();
-  }
-  function go(k){ i = (k + n) % n; update(); }   // wraps around at both ends
-
-  reel.querySelector('.prev').addEventListener('click', function(){ go(i - 1); });
-  reel.querySelector('.next').addEventListener('click', function(){ go(i + 1); });
-  reel.addEventListener('keydown', function(e){
-    if (e.key === 'ArrowLeft'){ go(i - 1); e.preventDefault(); }
-    if (e.key === 'ArrowRight'){ go(i + 1); e.preventDefault(); }
-  });
-  reel.addEventListener('pointerdown', function(e){ startX = e.clientX; swiped = false; });
-  reel.addEventListener('pointerup', function(e){
-    if (startX === null) return;
-    var dx = e.clientX - startX; startX = null;
-    if (Math.abs(dx) > 40){ swiped = true; go(i + (dx < 0 ? 1 : -1)); }   // 40px = swipe distance
-  });
-  reel.addEventListener('pointercancel', function(){ startX = null; });
-  window.addEventListener('resize', place);
-
-  track.style.transition = 'none';   // no slide-in animation on first load
-  update();
-  void track.offsetWidth;            // forces the browser to apply the position first
-  track.style.transition = '';
-})();
-</script>
 </body>
 </html>
