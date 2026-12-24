@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ejajul Hoque | Materials Science, Rheology &amp; Process Engineering</title>
-<meta name="description" content="Materials Science Ph.D. candidate at the University of Cincinnati working on rheology, polymer and colloidal formulation, and process optimization.">
+<meta name="description" content="Ph.D. candidate in Materials Science at the University of Cincinnati, specializing in polymers and soft materials. Rheology to optimize processing and application windows of polymers, resins, elastomers, adhesives, and sealants.">
 <link rel="canonical" href="https://ejajulhoque.github.io/portfolio/">
 <!-- Link preview (LinkedIn, Slack, iMessage, X). Image must be an absolute URL.
-     Default thumbnail = img/og-image.jpg (1200 x 630 px). To change it, replace that
+     Default thumbnail = img/og-image.jpg (1200 x 675 px, 16:9). To change it, replace that
      file, then refresh the link at linkedin.com/post-inspector.
      For a different thumbnail on one specific link, see share/template.html. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ejajul Hoque">
 <meta property="og:title" content="Ejajul Hoque | Materials Science, Rheology &amp; Process Engineering">
-<meta property="og:description" content="Ph.D. candidate at the University of Cincinnati studying the rheology of polymers and colloidal suspensions. Seeking Summer 2027 internships.">
+<meta property="og:description" content="Ph.D. candidate in Materials Science specializing in polymers and soft materials. Using rheology to optimize processing and application windows of polymers, resins, elastomers, adhesives, and sealants.">
 <meta property="og:url" content="https://ejajulhoque.github.io/portfolio/">
 <meta property="og:image" content="https://ejajulhoque.github.io/portfolio/img/og-image.jpg">
 <meta property="og:image:alt" content="Ejajul Hoque presenting his research">
@@ -40,14 +40,16 @@
                  --banner is the big colored band, --accent is links/dots.
     Intro        search for  class="intro"   (keep it to 2 lines)
     A project    copy one <article class="card"> block.
-                 Image path: img/projectN.jpg  (landscape, ~800 x 500 px)
+                 Image path: img/projectN.jpg  (16:9, 800 x 450 px)
     Long text    each card has a "+" button that opens the full
                  description. Short text stays on the card.
     A timeline   copy one <li> inside .timeline
 
   FILES
-    img/profile.jpg                 landscape 3:2 photo, resize to ~900 x 600 px
-    img/project1.jpg ... project5.jpg   one figure per project
+    ALL IMAGES ARE 16:9
+    img/profile.jpg                 960 x 540 px
+    img/project1.jpg ... project8.jpg   800 x 450 px, one figure per project
+    img/og-image.jpg                1200 x 675 px, link preview (LinkedIn etc.)
     resume/Ejajul_Hoque_Resume.pdf
   =====================================================================
 -->
@@ -106,7 +108,7 @@ header a:hover{ border-bottom-color:var(--accent); }
 .hero{ background:var(--banner); color:var(--banner-ink); }
 .hero .wrap{ display:flex; gap:36px; align-items:stretch; padding-top:36px; padding-bottom:36px; }
 .photo{
-  flex:none; width:246px; min-height:150px; position:relative; border-radius:8px; overflow:hidden;   /* photo stretches to the text height */
+  flex:none; width:292px; min-height:150px; position:relative; border-radius:8px; overflow:hidden;   /* photo stretches to the text height */
   background:rgba(255,255,255,.14); display:grid; place-items:center;
   font:600 2rem "Newsreader", serif;
 }
@@ -132,9 +134,13 @@ main h2{ font-size:1.35rem; margin-bottom:18px; }
   position:relative; background:var(--surface); border:1px solid var(--line);
   border-radius:8px; box-shadow:var(--shadow); overflow:hidden;
   display:flex; flex-direction:column;   /* equal-height cards */
+  transition:transform .2s ease, box-shadow .2s ease;
 }
-.shot{ position:relative; height:140px; overflow:hidden; background:var(--panel); }
-.shot img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; padding:8px; display:block; }   /* image always stays inside the panel */
+@media (hover:hover){
+  .card:hover, .card:focus-within{ transform:translateY(-4px); box-shadow:0 2px 4px rgba(20,35,43,.08), 0 14px 28px rgba(20,35,43,.14); }
+}
+.shot{ position:relative; aspect-ratio:16 / 9; overflow:hidden; background:var(--panel); }   /* 16:9 images fill it edge to edge */
+.shot img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block; }   /* image always stays inside the panel */
 .badge{
   position:absolute; top:8px; font-size:.68rem; font-weight:600; line-height:1;
   padding:5px 8px; border-radius:6px; text-decoration:none;
@@ -188,12 +194,6 @@ main h2{ font-size:1.35rem; margin-bottom:18px; }
 .timeline time{ display:block; font-size:.76rem; color:var(--muted); }
 .timeline strong{ display:block; font-size:.98rem; }
 .timeline em{ color:var(--muted); font-size:.88rem; }
-/* two roles at one employer, LinkedIn style */
-.timeline .roles{ list-style:none; margin:8px 0 0; padding:0 0 0 14px; border-left:2px solid var(--line); }
-.timeline .roles li{ padding-bottom:10px; }
-.timeline .roles li:last-child{ padding-bottom:0; }
-.timeline .roles li::before{ content:none; }
-.timeline .roles strong{ font-size:.92rem; }
 .two h2.after{ margin-top:36px; }
 .timeline strong a{ color:inherit; text-decoration:none; }
 .timeline strong a:hover{ color:var(--accent); text-decoration:underline; }
@@ -208,14 +208,13 @@ footer p{ margin:0 0 4px; }
 @media (max-width:760px){
   .cards{ grid-template-columns:repeat(2, 1fr); }
   .two{ grid-template-columns:1fr; gap:44px; }
-  .shot{ height:180px; }
   .hero .wrap{ flex-direction:column; align-items:flex-start; gap:20px; }
-  .photo{ width:100%; max-width:330px; min-height:0; aspect-ratio:3 / 2; }
+  .photo{ width:100%; min-height:0; aspect-ratio:16 / 9; }   /* full width on phones */
   .pubs li{ grid-template-columns:1fr; gap:8px; }
   header nav{ gap:18px; }
 }
 @media (max-width:480px){ .cards{ grid-template-columns:1fr; } }
-@media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } .card{ transition:none; } .card:hover, .card:focus-within{ transform:none; } }
 </style>
 </head>
 
@@ -249,7 +248,7 @@ footer p{ margin:0 0 4px; }
     <div class="text">
       <div>
       <h1>Ejajul Hoque</h1>
-      <p class="intro">Ph.D. candidate in Materials Science at the University of Cincinnati. I study how composition and processing shape the flow and performance of polymers and colloidal suspensions. Seeking Summer 2027 internships.</p>
+      <p class="intro">Ph.D. candidate in Materials Science, specializing in polymers and soft matter. I use rheology to understand how formulations behave and to optimize their processing and application windows, from resins and elastomers to adhesives and sealants. Seeking Summer 2027 internship opportunities.</p>
       </div>
       <div class="links">
         <a href="mailto:ejajulhoque@gmail.com"><svg class="icon"><use href="#i-mail"/></svg>Email</a>
@@ -305,17 +304,17 @@ footer p{ margin:0 0 4px; }
       </article>
 
       <article class="card">
-        <div class="shot"><img src="img/project3.jpg" loading="lazy" alt="Figure from the antimicrobial textiles study" onerror="this.remove()"></div>
+        <div class="shot"><img src="img/project3.jpg" loading="lazy" alt="Figure from the cellulose modification and antibiofilm study" onerror="this.remove()"></div>
         <span class="badge role">Lead</span>
         <a class="badge paper" href="https://doi.org/10.3390/molecules28176381" target="_blank" rel="noopener">Paper</a>
         <div class="card-body">
-          <h3>Antimicrobial Cotton Textiles</h3>
-          <p class="line">8-log reduction of <em>S. aureus</em> and <em>C. albicans</em>.</p>
+          <h3>Chemical Modification of Cellulose for Antibiofilm Activity</h3>
+          <p class="line">Covalently attached organoselenium to cotton, eliminating <em>S. aureus</em> biofilm even after 100 &deg;C washing.</p>
           <details class="more">
             <summary aria-label="More about this project"><svg class="icon"><use href="#i-plus"/></svg></summary>
             <div class="detail">
-              <p>Reactive organoselenium compounds were applied to cotton while staying compatible with conventional textile manufacturing.</p>
-              <div class="tags"><span>Surface Functionalization</span><span>Coatings</span><span>Antimicrobial Testing</span></div>
+              <p>Reactive organoselenium compounds were bonded to cotton cellulose through an SNAr reaction, with added ionic bonding on cationized cotton. Treated fabrics eliminated <em>S. aureus</em> growth, and cationized cotton also eliminated <em>C. albicans</em>, with activity retained after rigorous washing. The process fits conventional textile mill operations.</p>
+              <div class="tags"><span>Cellulose Modification</span><span>Organoselenium</span><span>Antibiofilm</span><span>XPS</span></div>
             </div>
           </details>
         </div>
@@ -473,13 +472,8 @@ footer p{ margin:0 0 4px; }
       <div>
         <h2>Experience</h2>
         <ul class="timeline">
-          <li>
-            <time>Aug 2022 &ndash; Present</time><strong>University of Cincinnati</strong>
-            <ul class="roles">
-              <li><strong>Graduate Research Assistant</strong><time>Aug 2023 &ndash; Present</time><em>Rheology and formulation of polymers and colloidal suspensions</em></li>
-              <li><strong>Graduate Teaching Assistant</strong><time>Aug 2022 &ndash; Aug 2023</time><em>Undergraduate lectures and lab courses</em></li>
-            </ul>
-          </li>
+          <li><time>Aug 2023 &ndash; Present</time><strong>University of Cincinnati</strong><em>Graduate Research Assistant: rheology and formulation of polymers and colloidal suspensions</em></li>
+          <li><time>Aug 2022 &ndash; Aug 2023</time><strong>University of Cincinnati</strong><em>Graduate Teaching Assistant: undergraduate lectures and lab courses</em></li>
           <li><time>Jan 2020 &ndash; Aug 2022</time><strong>Texas Tech University</strong><em>Graduate Research Assistant: antimicrobial functional textiles for healthcare</em></li>
           <li><time>Mar 2018 &ndash; Nov 2019</time><strong>Hameem Textiles Limited</strong><em>Executive, R&amp;D: product development from lab samples to pilot scale</em></li>
           <li><time>Feb 2016 &ndash; Feb 2018</time><strong>Denim Expert Limited</strong><em>Jr. Executive, Production: wet processing and lab-to-production scale-up</em></li>
@@ -495,8 +489,6 @@ footer p{ margin:0 0 4px; }
 
         <h2 class="after">Certifications</h2>
         <ul class="timeline">
-          <li><time>Expected January 2027</time><strong>Lean Six Sigma Green Belt</strong></li>
-          <!-- When you finish, wrap the title in <a href="YOUR CREDENTIAL LINK" target="_blank" rel="noopener">...</a> -->
           <li><time>November 2026</time><strong><a href="https://coursera.org/share/a89f328dbc00f9e47bbc64ff678577a5" target="_blank" rel="noopener">Design of Experiments Specialization</a></strong><em>Arizona State University</em></li>
         </ul>
       </div>
